@@ -20,6 +20,7 @@
         <path d="M45 58 L54 152 Q55 157 60 157 L100 157 Q105 157 106 152 L115 58 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
         <path d="M49.5 88 L110.5 88 L107.5 122 L52.5 122 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
       </symbol>
+
       <symbol id="ico-burger" viewBox="0 0 160 160">
         <path d="M22 72 Q22 30 80 30 Q138 30 138 72 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
         <g fill="#fff" stroke="#1c1b19" stroke-width="1.5">
@@ -35,6 +36,7 @@
         <rect x="20" y="96" width="120" height="20" rx="10" fill="#6b3f24" stroke="#1c1b19" stroke-width="4" transform="translate(0 8)"/>
         <path d="M24 122 H136 Q136 148 110 148 H50 Q24 148 24 122 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
       </symbol>
+
       <symbol id="ico-fries" viewBox="0 0 160 170">
         <g fill="#FFC72C" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round">
           <rect x="36" y="26" width="15" height="60" rx="3" transform="rotate(-14 43 56)"/>
@@ -46,14 +48,69 @@
         <path d="M33 72 L127 72 L116 152 Q115 157 110 157 L50 157 Q45 157 44 152 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
         <path d="M42 104 Q80 118 118 104" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
       </symbol>
+
+      <!-- Batatas e nuggets: ilustração da comparação de produtos -->
+      <symbol id="ico-fries-nuggets" viewBox="0 0 180 170">
+        <use href="#ico-fries" x="-8" y="0" width="160" height="170"/>
+
+        <!-- Nugget superior -->
+        <path d="M121 98
+                 Q132 89 144 99
+                 Q158 101 158 115
+                 Q158 130 144 134
+                 Q128 137 120 124
+                 Q113 112 121 98 Z"
+              fill="#F2A600"
+              stroke="#1c1b19"
+              stroke-width="3.5"
+              stroke-linejoin="round"/>
+
+        <!-- Textura do nugget superior -->
+        <g fill="#1c1b19" opacity=".45">
+          <circle cx="131" cy="106" r="1.5"/>
+          <circle cx="145" cy="117" r="1.5"/>
+          <circle cx="130" cy="124" r="1.5"/>
+          <circle cx="139" cy="112" r="1.2"/>
+          <circle cx="148" cy="108" r="1.2"/>
+        </g>
+
+        <!-- Nugget inferior -->
+        <path d="M110 133
+                 Q119 122 131 129
+                 Q145 125 153 137
+                 Q157 151 145 158
+                 Q130 165 118 157
+                 Q104 150 110 133 Z"
+              fill="#F2A600"
+              stroke="#1c1b19"
+              stroke-width="3.5"
+              stroke-linejoin="round"/>
+
+        <!-- Textura do nugget inferior -->
+        <g fill="#1c1b19" opacity=".45">
+          <circle cx="120" cy="140" r="1.5"/>
+          <circle cx="137" cy="149" r="1.5"/>
+          <circle cx="143" cy="136" r="1.5"/>
+          <circle cx="127" cy="152" r="1.2"/>
+          <circle cx="132" cy="137" r="1.2"/>
+        </g>
+      </symbol>
     </defs>
   </svg>
 
+  <!-- Barra superior de navegação -->
   <header class="topbar">
-    <a class="brand" href="#/home">Mc Nutrition</a>
+    <a class="brand" href="#/home">Início</a>
     <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mini-menu" aria-label="Abrir menu de gráficos">
       <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M2 3 H26 M2 11 H26 M2 19 H26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
     </button>
+    <nav id="mini-menu" class="mini-menu" aria-label="Navegação principal">
+      <ul>
+        <li><a href="#/bebidas" data-go="bebidas">Bebidas</a></li>
+        <li><a href="#/scatter" data-go="scatter">Calorias vs proteína</a></li>
+        <li><a href="#/comparar" data-go="comparar">Comparar produtos</a></li>
+      </ul>
+    </nav>
   </header>
 
   <div class="shell">
@@ -63,8 +120,36 @@
       <section id="view-home" class="view view-home">
         <div class="home-copy">
           <h1>Mc Nutrition</h1>
-          <p class="lede">Um menu, <span data-n="products">260</span> produtos e quatro números que decidem uma refeição: calorias, proteína, sódio e açúcares. Toca num objeto.</p>
+          <p class="lede">Explora a informação nutricional de <span data-n="products">260</span> produtos do menu McDonald's e compara diferentes escolhas através de visualizações interativas.</p>
         </div>
+
+        <!-- Indicadores nutricionais introdutórios -->
+        <div class="home-stats">
+          <div class="home-stat">
+            <div class="stat-chart" id="stat-sodium"></div>
+            <div class="stat-copy">
+              <strong>Sódio</strong>
+              <span>Produtos com 20% ou mais do valor diário</span>
+            </div>
+          </div>
+
+          <div class="home-stat">
+            <div class="stat-chart" id="stat-fat"></div>
+            <div class="stat-copy">
+              <strong>Gordura saturada</strong>
+              <span>Produtos com 20% ou mais do valor diário</span>
+            </div>
+          </div>
+
+          <div class="home-stat">
+            <div class="stat-chart" id="stat-drinks"></div>
+            <div class="stat-copy">
+              <strong>Bebidas sem calorias</strong>
+              <span>Bebidas com 0 kcal por porção</span>
+            </div>
+          </div>
+        </div>
+
         <ul class="doors" id="doors">
           <li class="door-wrap door-cup">
             <a class="door" href="#/bebidas" data-go="bebidas">
@@ -74,6 +159,7 @@
               <span class="door-fact" data-fact="drinks"></span>
             </a>
           </li>
+
           <li class="door-wrap door-burger">
             <a class="door" href="#/scatter" data-go="scatter">
               <svg class="door-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#ico-burger"/></svg>
@@ -82,10 +168,11 @@
               <span class="door-fact" data-fact="burgers"></span>
             </a>
           </li>
+
           <li class="door-wrap door-fries">
             <a class="door" href="#/comparar" data-go="comparar">
-              <svg class="door-art" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-fries"/></svg>
-              <span class="door-title">Batatas</span>
+              <svg class="door-art" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
+              <span class="door-title">Batatas e nuggets</span>
               <span class="door-sub">Comparar produtos</span>
               <span class="door-fact" data-fact="fries"></span>
             </a>
@@ -95,14 +182,19 @@
 
       <!-- 2 · Bebidas: ramos de calorias por porção -->
       <section id="view-bebidas" class="view" hidden>
-        <header class="view-head">
+
+        <!-- Cabeçalho compacto -->
+        <header class="view-head drinks-head">
           <svg class="head-ico" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg>
           <div>
             <h2>Calorias por porção <span class="slash">/</span> bebidas <span id="drinks-count"></span></h2>
-            <p class="lede">Cada ramo termina nas calorias de uma bebida. Muda o tamanho e vê os ramos crescerem; clica numa bebida para a levar para a comparação.</p>
+            <p class="lede">Explora as calorias das bebidas por tamanho e categoria. Clica numa bebida para a adicionar à comparação.</p>
           </div>
         </header>
-        <div class="controls panel">
+
+        <!-- Controlos do gráfico de bebidas -->
+        <div class="controls panel drinks-controls">
+
           <div class="ctl">
             <span class="ctl-label">Tamanho</span>
             <div class="seg" id="size-seg" role="group" aria-label="Tamanho da bebida">
@@ -112,15 +204,69 @@
             </div>
             <span id="size-note" class="note"></span>
           </div>
-          <div class="ctl">
+
+          <!-- Pesquisa de bebidas -->
+          <div class="ctl drinks-search">
+            <label class="ctl-label" for="drinks-search">Pesquisar</label>
+
+            <div class="drinks-search-box">
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <path d="M15.5 15.5 L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+
+              <input
+                type="search"
+                id="drinks-search"
+                placeholder="Pesquisar bebida..."
+                autocomplete="off"
+                aria-label="Pesquisar bebida pelo nome"
+              >
+
+              <button
+                type="button"
+                id="drinks-clear"
+                class="search-clear"
+                aria-label="Limpar pesquisa"
+                title="Limpar pesquisa"
+              >×</button>
+            </div>
+          </div>
+
+          <div class="ctl drinks-types">
             <span class="ctl-label">Tipo</span>
             <div id="group-chips" class="chips"></div>
           </div>
+
         </div>
-        <div class="panel chart-panel">
+
+        <!-- Gráfico de bebidas -->
+        <div class="panel chart-panel drinks-chart-panel">
+
+          <!-- Legenda da transparência -->
+          <div class="drinks-opacity-legend">
+            <span class="opacity-label">Calorias:</span>
+
+            <span>Menos</span>
+
+            <svg viewBox="0 0 120 16" width="120" height="16" aria-hidden="true">
+              <defs>
+                <linearGradient id="drinks-opacity-gradient">
+                  <stop offset="0%" stop-color="#1c1b19" stop-opacity=".25"/>
+                  <stop offset="100%" stop-color="#1c1b19" stop-opacity="1"/>
+                </linearGradient>
+              </defs>
+              <path d="M5 8 H115" fill="none" stroke="url(#drinks-opacity-gradient)" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+
+            <span>Mais</span>
+          </div>
+
           <div id="drinks-chart"></div>
-          <p id="drinks-summary" class="note"></p>
+
+          <p id="drinks-summary" class="note" aria-live="polite"></p>
         </div>
+
         <div class="dock" data-tray="dock"></div>
       </section>
 
@@ -133,49 +279,45 @@
             <p class="lede">Cada círculo é um produto. Quanto mais acima da linha tracejada, mais proteína por caloria; o tamanho do círculo é o sódio. Usa o scroll para aproximar.</p>
           </div>
         </header>
+
         <div id="scatter-host"></div>
         <div class="dock" data-tray="dock"></div>
       </section>
 
-      <!-- 4 · Batatas: comparar produtos -->
+      <!-- 4 · Batatas e nuggets: comparar produtos -->
       <section id="view-comparar" class="view" hidden>
         <header class="view-head">
-          <svg class="head-ico" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-fries"/></svg>
+          <svg class="head-ico" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
           <div>
             <h2>Comparar produtos</h2>
             <p class="lede">Clica num círculo para escolher o produto A e depois outro para o B. Por baixo aparecem as diferenças por porção.</p>
           </div>
         </header>
+
         <div id="compare-scatter-host"></div>
         <div class="panel" data-tray="full"></div>
+
         <div class="panel chart-panel">
           <h3>% do valor diário (por porção)</h3>
           <div id="dv-legend" class="keys"></div>
           <div id="dv-chart"></div>
           <p class="note">Valores diários de referência para uma dieta de 2000 kcal. Até 5 % é pouco; 20 % ou mais é muito.</p>
         </div>
+
         <div class="panel chart-panel">
           <h3>Diferença de B face a A (por porção)</h3>
           <div id="diff-chart"></div>
           <div id="diff-legend" class="keys"></div>
         </div>
+
         <div class="panel" id="alts">
           <h3>Alternativas mais leves que A</h3>
           <ul id="alts-list" class="alts"></ul>
           <p class="note">Mesma categoria, menos calorias e pelo menos 80 % da proteína de A. Clica para a pôr como B.</p>
         </div>
       </section>
-    </main>
 
-    <!-- Mini-menu: o que cada objeto mostra -->
-    <aside id="mini-menu" class="mini-menu" aria-label="Gráficos disponíveis">
-      <p class="mini-title">O que mostra cada objeto</p>
-      <ul>
-        <li><a href="#/bebidas" data-go="bebidas"><svg viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg><span><b>Calorias por porção</b><small>ramos de bebidas, por tamanho</small></span></a></li>
-        <li><a href="#/scatter" data-go="scatter"><svg viewBox="0 0 160 160" aria-hidden="true"><use href="#ico-burger"/></svg><span><b>Calorias vs proteína</b><small>260 produtos, com filtros e zoom</small></span></a></li>
-        <li><a href="#/comparar" data-go="comparar"><svg viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-fries"/></svg><span><b>Comparar produtos</b><small>A contra B, valor diário e diferenças</small></span></a></li>
-      </ul>
-    </aside>
+    </main>
   </div>
 
   <footer class="site-foot">

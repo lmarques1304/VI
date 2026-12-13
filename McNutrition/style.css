@@ -10,7 +10,6 @@
   --red: #da291c;
   --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --menu-w: 250px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -51,61 +50,145 @@ body[data-view="home"] .topbar { border-bottom-color: transparent; }
   color: var(--ink); padding: 8px; margin-right: -8px; display: none;
 }
 
-/* ---------- Estrutura: conteúdo + mini-menu à direita ---------- */
+/* ---------- Estrutura: conteúdo a toda a largura ---------- */
 .shell {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) var(--menu-w);
-  gap: 28px;
-  max-width: 1320px;
+  width: 100%;
   margin: 0 auto;
   padding: 28px 24px 60px;
-  align-items: start;
 }
+
+/* ---------- Menu de navegação superior ---------- */
 .mini-menu {
-  position: sticky; top: 82px;
-  background: var(--surface);
-  border: 3px solid var(--ink);
-  border-radius: 14px;
-  padding: 16px 14px 10px;
-  box-shadow: 6px 6px 0 var(--ink);
+  display: flex;
+  align-items: center;
 }
-.mini-title { margin: 0 0 8px 6px; font-weight: 600; font-size: .85rem; color: var(--ink-2); }
-.mini-menu ul { list-style: none; margin: 0; padding: 0; }
+.mini-menu ul {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; align-items: center; gap: 12px;
+}
 .mini-menu a {
-  display: grid; grid-template-columns: 44px 1fr; gap: 12px; align-items: center;
-  padding: 9px 8px; border-radius: 10px; text-decoration: none;
-  transition: background-color .15s;
+  display: block;
+  padding: 8px 14px; border-radius: 8px; text-decoration: none;
+  font-weight: 600; font-size: .95rem;
+  transition: background-color .15s, color .15s;
 }
-.mini-menu a:hover { background: #fff3cc; }
-.mini-menu a[aria-current="page"] { background: var(--yellow); }
-.mini-menu svg { width: 44px; height: 44px; }
-.mini-menu b { display: block; font-size: .95rem; line-height: 1.2; }
-.mini-menu small { display: block; color: var(--ink-2); font-size: .8rem; line-height: 1.3; margin-top: 2px; }
+.mini-menu a:hover { background: rgba(255, 255, 255, .45); }
+.mini-menu a[aria-current="page"] { background: var(--ink); color: #fff; }
 
 /* ---------- Ecrã inicial ---------- */
-.view-home { min-height: calc(100vh - 160px); display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
+body[data-view="home"] {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body[data-view="home"] .topbar { flex: none; }
+body[data-view="home"] .shell {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 16px;
+}
+body[data-view="home"] #main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.view-home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: clamp(12px, 2vh, 24px);
+}
+.home-copy { text-align: center; }
 .home-copy h1 {
-  font-weight: 800; font-size: clamp(3.2rem, 9.5vw, 8rem); letter-spacing: -0.045em;
-  margin-bottom: 14px;
+  font-weight: 800;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: -0.045em;
+  margin-bottom: 10px;
 }
 .lede { max-width: 62ch; color: var(--ink-2); margin: 8px 0 0; }
-.view-home .lede { color: var(--ink); font-size: 1.1rem; max-width: 52ch; }
+.view-home .lede {
+  color: var(--ink);
+  font-size: 1rem;
+  max-width: 76ch;
+  margin: 8px auto 0;
+}
+
+/* Indicadores nutricionais introdutórios */
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 3vw, 36px);
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.home-stat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 10px 12px;
+}
+.stat-chart {
+  width: clamp(70px, 11vh, 100px);
+  height: clamp(70px, 11vh, 100px);
+  flex: none;
+}
+.stat-chart svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.stat-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.stat-copy strong {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.stat-copy span {
+  font-size: .85rem;
+  line-height: 1.35;
+}
+.stat-value {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 21px;
+  fill: var(--ink);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
 
 .doors {
-  list-style: none; margin: 0; padding: 0;
+  list-style: none; margin: 0 auto; padding: 0;
+  width: 100%; max-width: 1200px;
   display: grid; grid-template-columns: 1fr 1.35fr 1fr; align-items: end; gap: clamp(8px, 3vw, 40px);
 }
 .door {
   display: flex; flex-direction: column; align-items: center; text-align: center;
-  text-decoration: none; padding: 12px 8px 8px;
+  text-decoration: none; padding: 8px;
   transform-origin: 50% 70%;
   transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .4s ease;
 }
-.door-art { width: 100%; max-width: 330px; height: auto; overflow: visible; transition: transform .35s cubic-bezier(.3, 1.4, .5, 1); }
-.door-cup .door-art { max-width: 250px; }
-.door-fries .door-art { max-width: 250px; }
+.door-art {
+  width: 100%;
+  max-width: 260px;
+  max-height: 30vh;
+  height: auto;
+  overflow: visible;
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1);
+}
+.door-cup .door-art { max-width: 200px; }
+.door-fries .door-art { max-width: 200px; }
 .door:hover .door-art, .door:focus-visible .door-art { transform: translateY(-10px) rotate(-3deg); }
-.door-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.4rem, 2.6vw, 2rem); letter-spacing: -0.02em; margin-top: 6px; }
+.door-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.3rem, 2.4vw, 1.8rem); letter-spacing: -0.02em; margin-top: 6px; }
 .door-sub { font-weight: 600; }
 .door-fact { color: var(--ink); font-size: .9rem; margin-top: 4px; min-height: 1.4em; border-top: 2px solid var(--ink); padding-top: 4px; }
 
@@ -113,7 +196,8 @@ body[data-view="home"] .topbar { border-bottom-color: transparent; }
 .view-home.leaving .door { pointer-events: none; }
 .view-home.leaving .door-wrap:not(.chosen) .door { opacity: 0; transform: translateY(40px) scale(.9); }
 .view-home.leaving .door-wrap.chosen .door { transform: scale(1.5) translateY(-12px); transition-duration: .55s; transition-timing-function: cubic-bezier(.6, 0, .2, 1); }
-.view-home.leaving .home-copy { opacity: 0; transition: opacity .35s; }
+.view-home.leaving .home-copy,
+.view-home.leaving .home-stats { opacity: 0; transition: opacity .35s; }
 .view-home.leaving .door-wrap.chosen .door-fact,
 .view-home.leaving .door-wrap.chosen .door-sub { opacity: 0; transition: opacity .2s; }
 .view-home.leaving .door-wrap.chosen .door { opacity: 0; transition: transform .55s cubic-bezier(.6, 0, .2, 1), opacity .2s ease .38s; }
@@ -172,6 +256,177 @@ body[data-view="home"] .topbar { border-bottom-color: transparent; }
 .btn.ghost { background: var(--surface); color: var(--ink); }
 .btn.small { padding: 4px 12px; font-size: .8rem; }
 
+/* ---------- Vista das bebidas ---------- */
+
+/* Aproveitamento da largura disponível */
+body[data-view="bebidas"] .shell {
+  width: 100%;
+  max-width: none;
+  padding: 12px 12px 24px;
+}
+
+/* Cabeçalho compacto */
+#view-bebidas .drinks-head {
+  gap: 12px;
+  margin: 0 4px 12px;
+}
+
+#view-bebidas .drinks-head .head-ico {
+  width: 52px;
+  height: 52px;
+}
+
+#view-bebidas .drinks-head h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+}
+
+#view-bebidas .drinks-head .lede {
+  max-width: none;
+  font-size: .9rem;
+  margin: 5px 0 0;
+}
+
+/* Controlos compactos */
+#view-bebidas .drinks-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 20px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+}
+
+#view-bebidas .drinks-controls .ctl {
+  gap: 8px 10px;
+}
+
+#view-bebidas .drinks-controls .seg button {
+  padding: 6px 14px;
+}
+
+#view-bebidas .drinks-controls .chip {
+  padding: 5px 10px;
+}
+
+#view-bebidas #size-note {
+  margin: 0;
+  font-size: .8rem;
+}
+
+/* Pesquisa de bebidas */
+#view-bebidas .drinks-search {
+  flex: 1 1 250px;
+  min-width: 0;
+  max-width: 440px;
+}
+
+.drinks-search-box {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 0;
+  gap: 8px;
+  padding: 0 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: var(--surface);
+  transition: box-shadow .15s;
+}
+
+.drinks-search-box:focus-within {
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.drinks-search-box .search-icon {
+  flex: none;
+  color: var(--ink-2);
+}
+
+.drinks-search-box input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ink);
+  font: 500 .9rem var(--font-body);
+}
+
+.drinks-search-box input:focus-visible {
+  outline: none;
+}
+
+.drinks-search-box input::placeholder {
+  color: var(--ink-3);
+}
+
+.drinks-search-box input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-clear {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: var(--ink-2);
+  font-size: 1.4rem;
+  line-height: 1;
+  padding: 2px 4px;
+  cursor: pointer;
+  flex: none;
+  border-radius: 4px;
+}
+
+.search-clear:hover {
+  background: #fff3cc;
+  color: var(--ink);
+}
+
+/* Área principal do gráfico */
+#view-bebidas .drinks-chart-panel {
+  width: 100%;
+  padding: 10px 8px 12px;
+  margin-bottom: 10px;
+}
+
+#drinks-chart {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+#drinks-chart svg {
+  display: block;
+  min-width: 520px;
+}
+
+/* Legenda da transparência */
+.drinks-opacity-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 6px;
+  color: var(--ink-2);
+  font-size: .8rem;
+}
+
+.drinks-opacity-legend .opacity-label {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.drinks-opacity-legend svg {
+  flex: none;
+}
+
+#view-bebidas #drinks-summary {
+  margin: 10px 12px 0;
+}
+
 /* gráficos SVG */
 svg { fill: var(--ink); }
 svg text { font-family: var(--font-body); }
@@ -182,6 +437,24 @@ svg text { font-family: var(--font-body); }
 .ref-label { font-size: 12px; fill: var(--ink); font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
 .pt { stroke: #fff; stroke-width: 1.5; cursor: pointer; transition: opacity .2s; }
 .pt:hover { stroke: var(--ink); stroke-width: 2.5; }
+
+/* Contornos pretos no gráfico de calorias vs proteína */
+#view-scatter .pt {
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-opacity: 1;
+  cursor: pointer;
+  transition: opacity .2s, stroke-width .15s;
+}
+
+/* Destaque do produto durante o hover */
+#view-scatter .pt:hover {
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-dasharray: 5 3;
+  opacity: 1;
+}
+
 .ring { fill: none; stroke: var(--ink); stroke-width: 3; }
 .ring-B { stroke-dasharray: 5 4; }
 .ring-label { font-weight: 800; font-size: 14px; text-anchor: middle; paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
@@ -196,6 +469,33 @@ svg text { font-family: var(--font-body); }
 .leaf .sub { fill: var(--ink-3); font-size: 11.5px; }
 .group-head { font-size: 13px; font-weight: 700; }
 .badge-svg { font-weight: 800; font-size: 11px; text-anchor: middle; dominant-baseline: central; }
+
+/* Destaque dos ramos durante o hover */
+#drinks-chart .leaf path {
+  transition: stroke-opacity .2s, stroke-width .2s;
+}
+
+#drinks-chart .leaf:hover path {
+  stroke-opacity: 1;
+  stroke-width: 3.5px;
+}
+
+#drinks-chart .leaf:hover .dot {
+  fill-opacity: 1;
+  stroke: var(--ink);
+  stroke-width: 2px;
+}
+
+#drinks-chart .leaf:hover .val {
+  font-weight: 800;
+}
+
+#drinks-chart .group-head {
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
 
 /* dispersão: layout */
 .sc-main { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 16px; align-items: start; margin-bottom: 16px; }
@@ -216,6 +516,12 @@ svg text { font-family: var(--font-body); }
 .sc-size svg { display: block; overflow: visible; }
 .sc-size text { font-size: 11.5px; fill: var(--ink-2); text-anchor: middle; }
 .sc-size circle { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+
+/* Coerência dos círculos da legenda com os do gráfico */
+#view-scatter .sc-legend .sw {
+  border: 1.5px solid var(--ink);
+  box-shadow: none;
+}
 
 /* filtros */
 .sc-filters summary { cursor: pointer; font: 800 1.15rem var(--font-display); letter-spacing: -0.01em; }
@@ -295,32 +601,109 @@ svg text { font-family: var(--font-body); }
 .tooltip dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tt-hint { margin-top: 7px; color: var(--yellow); font-weight: 600; }
 
-.site-foot { max-width: 1320px; margin: 0 auto; padding: 0 24px 40px; color: var(--ink-2); font-size: .85rem; }
-body[data-view="home"] .site-foot { color: var(--ink); }
+.site-foot { margin: 0 auto; padding: 0 24px 40px; color: var(--ink-2); font-size: .85rem; }
+body[data-view="home"] .site-foot {
+  color: var(--ink);
+  padding: 8px 24px 12px;
+  text-align: center;
+  flex: none;
+}
 .site-foot p { margin: 0; max-width: 90ch; }
 
 /* ---------- Responsivo ---------- */
 @media (max-width: 1060px) {
-  .shell { grid-template-columns: minmax(0, 1fr); }
+  .sc-main { grid-template-columns: minmax(0, 1fr); }
+  .filters-grid { grid-template-columns: 1fr; }
+
+  #view-bebidas .drinks-controls {
+    justify-content: flex-start;
+  }
+
+  #view-bebidas .drinks-search {
+    max-width: none;
+  }
+
+  #view-bebidas .drinks-types {
+    flex-basis: 100%;
+  }
+}
+
+@media (max-width: 760px) {
   .menu-btn { display: block; }
   .mini-menu {
     position: fixed; right: 16px; top: 66px; width: min(320px, calc(100vw - 32px)); z-index: 30;
+    background: var(--surface);
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    padding: 10px;
+    box-shadow: 6px 6px 0 var(--ink);
     transform-origin: 100% 0; transition: transform .25s cubic-bezier(.3, 1.3, .5, 1), opacity .2s;
   }
-  .mini-menu:not(.open) { transform: scale(.85); opacity: 0; pointer-events: none; }
-  .sc-main { grid-template-columns: minmax(0, 1fr); }
-  .filters-grid { grid-template-columns: 1fr; }
+  .mini-menu ul { flex-direction: column; align-items: stretch; width: 100%; gap: 4px; }
+  .mini-menu a { padding: 12px 14px; }
+  .mini-menu:not(.open) { transform: scale(.85); opacity: 0; visibility: hidden; pointer-events: none; }
+  .mini-menu a:hover { background: #fff3cc; color: var(--ink); }
+
+  .home-stats { gap: 8px; }
+  .home-stat { flex-direction: column; text-align: center; gap: 6px; }
+
+  #view-bebidas .drinks-search {
+    flex-basis: 100%;
+  }
+
+  #view-bebidas .drinks-opacity-legend {
+    justify-content: center;
+  }
 }
+
 @media (max-width: 640px) {
+  .home-copy h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+  .home-stats { grid-template-columns: 1fr; gap: 8px; }
+  .home-stat { flex-direction: row; text-align: left; justify-content: flex-start; }
+  .stat-chart { width: 70px; height: 70px; }
   .doors { grid-template-columns: 1fr; gap: 6px; }
   .door { display: grid; grid-template-columns: 110px 1fr; column-gap: 16px; text-align: left; align-items: center; justify-items: start; }
-  .door-art { grid-row: 1 / span 3; width: 110px; max-width: 110px !important; }
+  .door-art { grid-row: 1 / span 3; width: 110px; max-width: 110px !important; max-height: none; }
   .door-title, .door-sub, .door-fact { grid-column: 2; }
   .door-fact { border-top: 0; padding-top: 0; }
   .lim { grid-template-columns: 1fr 100px; }
   .lim input { grid-column: 1 / -1; grid-row: 2; }
   .head-ico { width: 52px; height: 52px; }
+
+  body[data-view="bebidas"] .shell {
+    padding: 8px 6px 20px;
+  }
+
+  #view-bebidas .drinks-head {
+    gap: 8px;
+  }
+
+  #view-bebidas .drinks-head .head-ico {
+    width: 42px;
+    height: 42px;
+  }
+
+  #view-bebidas .drinks-controls {
+    padding: 10px;
+    gap: 12px;
+  }
+
+  #view-bebidas .drinks-controls .seg button {
+    padding: 6px 10px;
+  }
 }
+
+/* Ecrãs de computador com menor altura */
+@media (min-width: 761px) and (max-height: 750px) {
+  .home-copy h1 { font-size: clamp(3rem, 6vw, 5rem); }
+  .view-home { gap: 10px; }
+  .door-art { max-height: 26vh; }
+  .home-stat { padding: 4px 8px; }
+  .stat-chart { width: 76px; height: 76px; }
+  .door-fact { font-size: .8rem; }
+  body[data-view="home"] .shell { padding-top: 8px; padding-bottom: 8px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important; }
   html { scroll-behavior: auto; }

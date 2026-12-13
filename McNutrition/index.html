@@ -11,326 +11,449 @@
 </head>
 <body data-view="home">
 
-  <!-- Ícones desenhados à mão em SVG (genéricos, sem logótipos) -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <defs>
-      <symbol id="ico-cup" viewBox="0 0 160 170">
-        <path d="M88 46 L100 8" fill="none" stroke="#1c1b19" stroke-width="7" stroke-linecap="round"/>
-        <rect x="38" y="44" width="84" height="14" rx="5" fill="#fff" stroke="#1c1b19" stroke-width="4"/>
-        <path d="M45 58 L54 152 Q55 157 60 157 L100 157 Q105 157 106 152 L115 58 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M49.5 88 L110.5 88 L107.5 122 L52.5 122 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
-      </symbol>
+<!-- Ícones desenhados à mão em SVG (genéricos, sem logótipos) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ico-cup" viewBox="0 0 160 170">
+      <path d="M92 48 L104 8" fill="none" stroke="#1c1b19" stroke-width="9" stroke-linecap="round"/>
+      <path d="M92 48 L104 8" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+      <path d="M92 48 L104 8" fill="none" stroke="#DA291C" stroke-width="5" stroke-dasharray="6 7" stroke-linecap="butt"/>
+      <path d="M40 54 Q40 32 80 32 Q120 32 120 54 Z" fill="#f6f1e6" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M52 48 Q56 38 70 37" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+      <rect x="34" y="52" width="92" height="12" rx="5" fill="#fff" stroke="#1c1b19" stroke-width="4"/>
+      <path d="M43 64 L53 152 Q54 158 60 158 H100 Q106 158 107 152 L117 64 Z" fill="#DA291C"/>
+      <path d="M98 64 H117 L107 152 Q106 158 100 158 H96 Z" fill="#a81c12" opacity=".55"/>
+      <path d="M48 98 Q64 90 80 98 T112 98 L109 126 Q94 134 80 126 T51 126 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
+      <g fill="#1c1b19" opacity=".55"><circle cx="64" cy="112" r="2.6"/><circle cx="80" cy="116" r="2.6"/><circle cx="96" cy="112" r="2.6"/></g>
+      <path d="M56 72 L61 92" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <path d="M58 132 L60 146" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <path d="M43 64 L53 152 Q54 158 60 158 H100 Q106 158 107 152 L117 64 Z" fill="none" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+    </symbol>
 
-      <symbol id="ico-burger" viewBox="0 0 160 160">
-        <path d="M22 72 Q22 30 80 30 Q138 30 138 72 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+    <symbol id="ico-burger" viewBox="0 0 160 160">
+      <g class="bl bl-bottom">
+        <path d="M24 124 H136 Q136 150 108 150 H52 Q24 150 24 124 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M40 140 Q50 145 66 145" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+      </g>
+      <g class="bl bl-patty">
+        <rect x="20" y="104" width="120" height="22" rx="11" fill="#6b3f24" stroke="#1c1b19" stroke-width="4"/>
+        <g fill="#9a6a44"><circle cx="40" cy="112" r="2"/><circle cx="62" cy="118" r="2"/><circle cx="86" cy="111" r="2"/><circle cx="108" cy="118" r="2"/><circle cx="124" cy="112" r="2"/></g>
+        <path d="M34 108 Q80 104 126 108" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".25"/>
+      </g>
+      <g class="bl bl-cheese">
+        <path d="M22 98 H138 L131 112 L114 101 L98 115 L82 101 L66 115 L50 101 L33 112 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <g class="bl bl-tomato">
+        <rect x="24" y="88" width="112" height="11" rx="5.5" fill="#DA291C" stroke="#1c1b19" stroke-width="3"/>
+        <g fill="#fff" opacity=".55"><circle cx="46" cy="93.5" r="1.6"/><circle cx="76" cy="93.5" r="1.6"/><circle cx="108" cy="93.5" r="1.6"/></g>
+      </g>
+      <g class="bl bl-top">
+        <path d="M22 80 Q22 30 80 30 Q138 30 138 80 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M36 66 Q38 44 60 37" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
         <g fill="#fff" stroke="#1c1b19" stroke-width="1.5">
           <ellipse cx="58" cy="48" rx="4.5" ry="2.6" transform="rotate(-20 58 48)"/>
           <ellipse cx="82" cy="42" rx="4.5" ry="2.6" transform="rotate(10 82 42)"/>
           <ellipse cx="104" cy="52" rx="4.5" ry="2.6" transform="rotate(30 104 52)"/>
           <ellipse cx="72" cy="60" rx="4.5" ry="2.6" transform="rotate(-5 72 60)"/>
           <ellipse cx="94" cy="64" rx="4.5" ry="2.6" transform="rotate(-25 94 64)"/>
+          <ellipse cx="116" cy="66" rx="4.5" ry="2.6" transform="rotate(15 116 66)"/>
         </g>
-        <path d="M20 82 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t8 0" fill="none" stroke="#1c1b19" stroke-width="12" stroke-linecap="round"/>
-        <path d="M20 82 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t8 0" fill="none" stroke="#008a17" stroke-width="7" stroke-linecap="round"/>
-        <path d="M24 91 H136 L128 103 L112 92 L96 105 L80 92 H24 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
-        <rect x="20" y="96" width="120" height="20" rx="10" fill="#6b3f24" stroke="#1c1b19" stroke-width="4" transform="translate(0 8)"/>
-        <path d="M24 122 H136 Q136 148 110 148 H50 Q24 148 24 122 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
-      </symbol>
+      </g>
+      <g class="bl bl-lettuce">
+        <path d="M18 84 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t10 0" fill="none" stroke="#1c1b19" stroke-width="12" stroke-linecap="round"/>
+        <path d="M18 84 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t10 0" fill="none" stroke="#008a17" stroke-width="7" stroke-linecap="round"/>
+        <path d="M24 83 q6 -6 12 0 t12 0 t12 0" fill="none" stroke="#7bd36a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+      </g>
+    </symbol>
 
-      <symbol id="ico-fries" viewBox="0 0 160 170">
-        <g fill="#FFC72C" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round">
-          <rect x="36" y="26" width="15" height="60" rx="3" transform="rotate(-14 43 56)"/>
-          <rect x="52" y="12" width="15" height="72" rx="3" transform="rotate(-6 59 48)"/>
-          <rect x="70" y="20" width="15" height="66" rx="3"/>
-          <rect x="88" y="10" width="15" height="74" rx="3" transform="rotate(7 95 47)"/>
-          <rect x="106" y="24" width="15" height="62" rx="3" transform="rotate(15 113 55)"/>
-        </g>
-        <path d="M33 72 L127 72 L116 152 Q115 157 110 157 L50 157 Q45 157 44 152 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
-        <path d="M42 104 Q80 118 118 104" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
-      </symbol>
+    <symbol id="ico-fries" viewBox="0 0 160 170">
+      <g fill="#F7B500" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round">
+        <rect x="30" y="34" width="14" height="52" rx="3" transform="rotate(-20 37 60)"/>
+        <rect x="116" y="32" width="14" height="54" rx="3" transform="rotate(21 123 59)"/>
+      </g>
+      <g fill="#FFC72C" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round">
+        <rect x="36" y="26" width="15" height="60" rx="3" transform="rotate(-14 43 56)"/>
+        <rect x="52" y="12" width="15" height="72" rx="3" transform="rotate(-6 59 48)"/>
+        <rect x="70" y="20" width="15" height="66" rx="3"/>
+        <rect x="88" y="10" width="15" height="74" rx="3" transform="rotate(7 95 47)"/>
+        <rect x="106" y="24" width="15" height="62" rx="3" transform="rotate(15 113 55)"/>
+      </g>
+      <g stroke="#FFE98A" stroke-width="3" stroke-linecap="round" opacity=".9">
+        <path d="M42 32 L40 70" transform="rotate(-14 43 56)"/>
+        <path d="M58 20 L57 66" transform="rotate(-6 59 48)"/>
+        <path d="M76 28 L76 68"/>
+        <path d="M94 18 L95 64" transform="rotate(7 95 47)"/>
+        <path d="M112 32 L112 68" transform="rotate(15 113 55)"/>
+      </g>
+      <g fill="#fff" opacity=".85"><circle cx="60" cy="30" r="1.4"/><circle cx="92" cy="26" r="1.4"/><circle cx="76" cy="40" r="1.3"/><circle cx="110" cy="42" r="1.3"/></g>
+      <path d="M33 72 L127 72 L116 152 Q115 157 110 157 L50 157 Q45 157 44 152 Z" fill="#DA291C"/>
+      <path d="M106 72 H127 L116 152 Q115 157 110 157 H102 Z" fill="#a81c12" opacity=".55"/>
+      <path d="M33 72 L127 72 L116 152 Q115 157 110 157 L50 157 Q45 157 44 152 Z" fill="none" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M30 66 H130 L128 78 H32 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M42 104 Q80 118 118 104" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+      <path d="M46 126 Q80 138 114 126" fill="none" stroke="#FFC72C" stroke-width="4" stroke-linecap="round"/>
+    </symbol>
 
-<<<<<<< HEAD
-=======
-      <!-- Batatas e nuggets: ilustração da comparação de produtos -->
-      <symbol id="ico-fries-nuggets" viewBox="0 0 180 170">
-        <use href="#ico-fries" x="-8" y="0" width="160" height="170"/>
+    <!-- Batatas e nuggets: ilustração da comparação de produtos -->
+    <symbol id="ico-fries-nuggets" viewBox="0 0 180 170">
+      <use href="#ico-fries" x="-8" y="0" width="160" height="170"/>
+      <path d="M121 98 Q132 89 144 99 Q158 101 158 115 Q158 130 144 134 Q128 137 120 124 Q113 112 121 98 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M125 104 Q130 96 138 98" fill="none" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g fill="#1c1b19" opacity=".4"><circle cx="131" cy="106" r="1.5"/><circle cx="145" cy="117" r="1.5"/><circle cx="130" cy="124" r="1.5"/><circle cx="139" cy="112" r="1.2"/><circle cx="148" cy="108" r="1.2"/></g>
+      <path d="M110 133 Q119 122 131 129 Q145 125 153 137 Q157 151 145 158 Q130 165 118 157 Q104 150 110 133 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M114 138 Q119 130 128 132" fill="none" stroke="#FFE08A" stroke-width="3" stroke-linecap="round" opacity=".8"/>
+      <g fill="#1c1b19" opacity=".4"><circle cx="120" cy="140" r="1.5"/><circle cx="137" cy="149" r="1.5"/><circle cx="143" cy="136" r="1.5"/><circle cx="127" cy="152" r="1.2"/><circle cx="132" cy="137" r="1.2"/></g>
+    </symbol>
+  </defs>
+</svg>
 
-        <!-- Nugget superior -->
-        <path d="M121 98
-                 Q132 89 144 99
-                 Q158 101 158 115
-                 Q158 130 144 134
-                 Q128 137 120 124
-                 Q113 112 121 98 Z"
-              fill="#F2A600"
-              stroke="#1c1b19"
-              stroke-width="3.5"
-              stroke-linejoin="round"/>
+<!-- Barra superior de navegação -->
+<header class="topbar">
+  <a class="brand" href="#/home" aria-label="McNutrition — início">
+    <!-- LOGO: coloca o teu ficheiro na mesma pasta do index.html com o nome  coloca-aqui-png-logo.png
+         (enquanto não existir, aparece o emblema original em SVG) -->
+    <img class="brand-logo" src="McDonalds-Logo.png" alt="" onload="this.parentNode.classList.add('has-logo')" onerror="this.remove()">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="34" r="28" fill="#1c1b19"/>
+      <circle cx="32" cy="34" r="22.5" fill="none" stroke="#FFC72C" stroke-width="1.5" stroke-dasharray="2 4" opacity=".7"/>
+      <text x="32" y="47" text-anchor="middle" class="brand-m">M</text>
+      <path d="M33 8 Q46 4 50 16 Q38 20 33 8 Z" fill="#008a17" stroke="#1c1b19" stroke-width="2.5" stroke-linejoin="round"/>
+    </svg>
+  </a>
+  <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mini-menu" aria-label="Abrir menu de gráficos">
+    <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M2 3 H26 M2 11 H26 M2 19 H26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+  </button>
+  <nav id="mini-menu" class="mini-menu" aria-label="Navegação principal">
+    <ul>
+      <li><a href="#/bebidas" data-go="bebidas">Bebidas</a></li>
+      <li><a href="#/scatter" data-go="scatter">Calorias vs proteína</a></li>
+      <li><a href="#/comparar" data-go="comparar">Comparar produtos</a></li>
+    </ul>
+  </nav>
+</header>
 
-        <!-- Textura do nugget superior -->
-        <g fill="#1c1b19" opacity=".45">
-          <circle cx="131" cy="106" r="1.5"/>
-          <circle cx="145" cy="117" r="1.5"/>
-          <circle cx="130" cy="124" r="1.5"/>
-          <circle cx="139" cy="112" r="1.2"/>
-          <circle cx="148" cy="108" r="1.2"/>
-        </g>
+<div class="shell">
+  <main id="main">
 
-        <!-- Nugget inferior -->
-        <path d="M110 133
-                 Q119 122 131 129
-                 Q145 125 153 137
-                 Q157 151 145 158
-                 Q130 165 118 157
-                 Q104 150 110 133 Z"
-              fill="#F2A600"
-              stroke="#1c1b19"
-              stroke-width="3.5"
-              stroke-linejoin="round"/>
+    <!-- 1 · Ecrã inicial: o menu em grande -->
+    <section id="view-home" class="view view-home">
 
-        <!-- Textura do nugget inferior -->
-        <g fill="#1c1b19" opacity=".45">
-          <circle cx="120" cy="140" r="1.5"/>
-          <circle cx="137" cy="149" r="1.5"/>
-          <circle cx="143" cy="136" r="1.5"/>
-          <circle cx="127" cy="152" r="1.2"/>
-          <circle cx="132" cy="137" r="1.2"/>
-        </g>
-      </symbol>
->>>>>>> 445da4813e38ae1bea2c79d95b7cdc7cb061ec15
-    </defs>
-  </svg>
+      <!-- Fundo decorativo: degradé, marca de água e elementos flutuantes -->
+      <div class="home-bg" aria-hidden="true">
+        <span class="wm">M</span>
+        <!-- M DE FUNDO: coloca o teu ficheiro como  coloca-aqui-png-fundo.png  (PNG com transparência).
+             Se existir, substitui a letra "M" acima. -->
+        <img class="wm-img" src="McDonalds-Logo.png" alt="" onload="this.parentNode.classList.add('has-wm-img')" onerror="this.remove()">
 
-  <!-- Barra superior de navegação -->
-  <header class="topbar">
-    <a class="brand" href="#/home">Início</a>
-    <button id="menu-btn" class="menu-btn" aria-expanded="false" aria-controls="mini-menu" aria-label="Abrir menu de gráficos">
-      <svg viewBox="0 0 28 22" width="28" height="22" aria-hidden="true"><path d="M2 3 H26 M2 11 H26 M2 19 H26" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-    </button>
-    <nav id="mini-menu" class="mini-menu" aria-label="Navegação principal">
-      <ul>
-        <li><a href="#/bebidas" data-go="bebidas">Bebidas</a></li>
-        <li><a href="#/scatter" data-go="scatter">Calorias vs proteína</a></li>
-        <li><a href="#/comparar" data-go="comparar">Comparar produtos</a></li>
+        <svg class="float f-fries" viewBox="0 0 90 110">
+          <g fill="#FFC72C" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round">
+            <rect x="14" y="10" width="15" height="80" rx="3" transform="rotate(-16 21 50)"/>
+            <rect x="38" y="4" width="15" height="90" rx="3" transform="rotate(4 45 49)"/>
+            <rect x="60" y="14" width="15" height="76" rx="3" transform="rotate(20 67 52)"/>
+          </g>
+        </svg>
+
+        <svg class="float f-ring" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="28" fill="none" stroke="#1c1b19" stroke-width="18"/>
+          <circle cx="45" cy="45" r="28" fill="none" stroke="#fff3cc" stroke-width="11"/>
+        </svg>
+
+        <svg class="float f-leaf" viewBox="0 0 110 80">
+          <path d="M8 44 Q18 8 56 12 Q96 14 102 46 Q80 72 50 66 Q22 64 8 44 Z" fill="#008a17" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M14 44 Q50 38 96 46" fill="none" stroke="#1c1b19" stroke-width="3" stroke-linecap="round" opacity=".5"/>
+        </svg>
+
+        <svg class="float f-ring2" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="26" fill="none" stroke="#1c1b19" stroke-width="16"/>
+          <circle cx="45" cy="45" r="26" fill="none" stroke="#fff3cc" stroke-width="9"/>
+        </svg>
+      </div>
+
+      <div class="home-copy">
+        <h1>Mc Nutrition</h1>
+        <p class="lede">Explora a informação nutricional de <span data-n="products">260</span> produtos do menu McDonald's e compara diferentes escolhas através de visualizações interativas.</p>
+      </div>
+
+      <!-- Indicadores nutricionais introdutórios -->
+      <div class="home-stats">
+        <div class="home-stat">
+          <div class="stat-chart" id="stat-sodium"></div>
+          <div class="stat-copy">
+            <strong>Sódio</strong>
+            <span id="stat-sodium-text">Produtos com 20% ou mais do valor diário</span>
+          </div>
+        </div>
+
+        <div class="home-stat">
+          <div class="stat-chart" id="stat-fat"></div>
+          <div class="stat-copy">
+            <strong>Gordura saturada</strong>
+            <span id="stat-fat-text">Produtos com 20% ou mais do valor diário</span>
+          </div>
+        </div>
+
+        <div class="home-stat">
+          <div class="stat-chart" id="stat-drinks"></div>
+          <div class="stat-copy">
+            <strong>Bebidas sem calorias</strong>
+            <span id="stat-drinks-text">Bebidas com 0 kcal por porção</span>
+          </div>
+        </div>
+      </div>
+
+      <ul class="doors" id="doors">
+        <li class="door-wrap door-cup">
+          <a class="door" href="#/bebidas" data-go="bebidas">
+            <svg class="door-art" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg>
+            <span class="door-title">Bebidas</span>
+            <span class="door-sub">Calorias por porção</span>
+            <span class="door-fact" data-fact="drinks"></span>
+            <span class="door-cta" aria-hidden="true">Explorar →</span>
+          </a>
+        </li>
+
+        <li class="door-wrap door-burger">
+          <a class="door" href="#/scatter" data-go="scatter">
+            <!-- Hambúrguer em camadas: separa-se ao passar o rato -->
+            <svg class="door-art" viewBox="0 0 160 160" aria-hidden="true">
+              <g class="bl bl-bottom">
+                <path d="M24 124 H136 Q136 150 108 150 H52 Q24 150 24 124 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M40 140 Q50 145 66 145" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+              </g>
+              <g class="bl bl-patty">
+                <rect x="20" y="104" width="120" height="22" rx="11" fill="#6b3f24" stroke="#1c1b19" stroke-width="4"/>
+                <g fill="#9a6a44"><circle cx="40" cy="112" r="2"/><circle cx="62" cy="118" r="2"/><circle cx="86" cy="111" r="2"/><circle cx="108" cy="118" r="2"/><circle cx="124" cy="112" r="2"/></g>
+                <path d="M34 108 Q80 104 126 108" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".25"/>
+              </g>
+              <g class="bl bl-cheese">
+                <path d="M22 98 H138 L131 112 L114 101 L98 115 L82 101 L66 115 L50 101 L33 112 Z" fill="#FFC72C" stroke="#1c1b19" stroke-width="3" stroke-linejoin="round"/>
+              </g>
+              <g class="bl bl-tomato">
+                <rect x="24" y="88" width="112" height="11" rx="5.5" fill="#DA291C" stroke="#1c1b19" stroke-width="3"/>
+                <g fill="#fff" opacity=".55"><circle cx="46" cy="93.5" r="1.6"/><circle cx="76" cy="93.5" r="1.6"/><circle cx="108" cy="93.5" r="1.6"/></g>
+              </g>
+              <g class="bl bl-top">
+                <path d="M22 80 Q22 30 80 30 Q138 30 138 80 Z" fill="#F2A600" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M36 66 Q38 44 60 37" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+                <g fill="#fff" stroke="#1c1b19" stroke-width="1.5">
+                  <ellipse cx="58" cy="48" rx="4.5" ry="2.6" transform="rotate(-20 58 48)"/>
+                  <ellipse cx="82" cy="42" rx="4.5" ry="2.6" transform="rotate(10 82 42)"/>
+                  <ellipse cx="104" cy="52" rx="4.5" ry="2.6" transform="rotate(30 104 52)"/>
+                  <ellipse cx="72" cy="60" rx="4.5" ry="2.6" transform="rotate(-5 72 60)"/>
+                  <ellipse cx="94" cy="64" rx="4.5" ry="2.6" transform="rotate(-25 94 64)"/>
+                  <ellipse cx="116" cy="66" rx="4.5" ry="2.6" transform="rotate(15 116 66)"/>
+                </g>
+              </g>
+              <g class="bl bl-lettuce">
+                <path d="M18 84 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t10 0" fill="none" stroke="#1c1b19" stroke-width="12" stroke-linecap="round"/>
+                <path d="M18 84 q8 -10 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t10 0" fill="none" stroke="#008a17" stroke-width="7" stroke-linecap="round"/>
+                <path d="M24 83 q6 -6 12 0 t12 0 t12 0" fill="none" stroke="#7bd36a" stroke-width="2" stroke-linecap="round" opacity=".8"/>
+              </g>
+            </svg>
+            <span class="door-title">Hambúrguer</span>
+            <span class="door-sub">Calorias vs proteína</span>
+            <span class="door-fact" data-fact="burgers"></span>
+            <span class="door-cta" aria-hidden="true">Explorar →</span>
+          </a>
+        </li>
+
+        <li class="door-wrap door-fries">
+          <a class="door" href="#/comparar" data-go="comparar">
+            <svg class="door-art" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
+            <span class="door-title">Batatas e nuggets</span>
+            <span class="door-sub">Comparar produtos</span>
+            <span class="door-fact" data-fact="fries"></span>
+            <span class="door-cta" aria-hidden="true">Explorar →</span>
+          </a>
+        </li>
       </ul>
-    </nav>
-  </header>
 
-  <div class="shell">
-    <main id="main">
+      <!-- Mascote original: mostra um facto real do conjunto de dados -->
+      <div class="mascot">
+        <div class="mascot-bubble" id="mascot-bubble">
+          <span id="mascot-text" role="status" aria-live="polite">Sabias que…?</span>
+          <button type="button" class="bubble-close" id="mascot-close" aria-label="Fechar balão" title="Fechar">×</button>
+        </div>
+        <button type="button" class="mascot-btn" id="mascot-btn" aria-label="Mostrar um facto nutricional">
+          <!-- MASCOTE: coloca o teu ficheiro na mesma pasta do index.html com o nome  coloca-aqui-png-mascote.png
+               (enquanto não existir, aparece a maçã original em SVG) -->
+          <img class="mascot-img" src="Ronald-McDonald-McDonalds-Logo.png" alt="" onload="this.closest('.mascot').classList.add('has-img')" onerror="this.remove()">
+          <svg class="mascot-art" viewBox="0 0 130 134" aria-hidden="true">
+            <g class="m-body">
+              <path class="m-leaf" d="M72 14 Q90 0 104 14 Q88 28 72 14 Z" fill="#008a17" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M62 34 Q62 16 74 8" fill="none" stroke="#1c1b19" stroke-width="5" stroke-linecap="round"/>
+              <path d="M62 38 C42 24 12 36 14 70 C16 102 38 124 62 120 C86 124 108 102 110 70 C112 36 82 24 62 38 Z" fill="#DA291C" stroke="#1c1b19" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M26 56 Q28 44 40 40" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+              <path d="M38 56 Q46 51 54 56" fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M70 56 Q78 51 86 56" fill="none" stroke="#1c1b19" stroke-width="3.5" stroke-linecap="round"/>
+              <g class="m-eyes">
+                <circle cx="46" cy="68" r="6" fill="#1c1b19"/><circle cx="78" cy="68" r="6" fill="#1c1b19"/>
+                <circle cx="48" cy="66" r="2" fill="#fff"/><circle cx="80" cy="66" r="2" fill="#fff"/>
+              </g>
+              <circle cx="34" cy="84" r="6" fill="#ff8a80" opacity=".7"/>
+              <circle cx="90" cy="84" r="6" fill="#ff8a80" opacity=".7"/>
+              <path d="M46 86 Q62 104 78 86 Z" fill="#7a1010" stroke="#1c1b19" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M54 94 Q62 99 70 94" fill="none" stroke="#ff8a80" stroke-width="3" stroke-linecap="round"/>
+              <path class="mascot-arm" d="M108 80 Q126 68 122 48" fill="none" stroke="#1c1b19" stroke-width="5" stroke-linecap="round"/>
+              <path d="M18 82 Q4 90 8 106" fill="none" stroke="#1c1b19" stroke-width="5" stroke-linecap="round"/>
+              <path d="M44 118 L42 128 M80 118 L82 128" fill="none" stroke="#1c1b19" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </section>
 
-      <!-- 1 · Ecrã inicial: o menu em grande -->
-      <section id="view-home" class="view view-home">
-        <div class="home-copy">
-          <h1>Mc Nutrition</h1>
-          <p class="lede">Explora a informação nutricional de <span data-n="products">260</span> produtos do menu McDonald's e compara diferentes escolhas através de visualizações interativas.</p>
+    <!-- 2 · Bebidas: ramos de calorias por porção -->
+    <section id="view-bebidas" class="view" hidden>
+
+      <!-- Logótipo de fundo, igual ao do início mas bem mais ténue -->
+      <div class="drinks-bg" aria-hidden="true"><img src="McDonalds-Logo.png" alt="" onerror="this.remove()"></div>
+
+      <!-- Cabeçalho compacto -->
+      <header class="view-head drinks-head">
+        <svg class="head-ico" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg>
+        <div>
+          <h2>Calorias por porção <span class="slash">/</span> bebidas <span id="drinks-count"></span></h2>
+          <p class="lede">Explora as calorias das bebidas por tamanho e categoria. Clica numa bebida para a adicionar à comparação.</p>
+        </div>
+      </header>
+
+      <!-- Controlos do gráfico de bebidas -->
+      <div class="controls panel drinks-controls">
+
+        <div class="ctl">
+          <span class="ctl-label">Tamanho</span>
+          <div class="seg" id="size-seg" role="group" aria-label="Tamanho da bebida">
+            <button type="button" data-size="Small" aria-pressed="true">Pequeno</button>
+            <button type="button" data-size="Medium" aria-pressed="false">Médio</button>
+            <button type="button" data-size="Large" aria-pressed="false">Grande</button>
+          </div>
+          <span id="size-note" class="note"></span>
         </div>
 
-        <!-- Indicadores nutricionais introdutórios -->
-        <div class="home-stats">
-          <div class="home-stat">
-            <div class="stat-chart" id="stat-sodium"></div>
-            <div class="stat-copy">
-              <strong>Sódio</strong>
-              <span>Produtos com 20% ou mais do valor diário</span>
-            </div>
-          </div>
+        <!-- Pesquisa de bebidas -->
+        <div class="ctl drinks-search">
+          <label class="ctl-label" for="drinks-search">Pesquisar</label>
 
-          <div class="home-stat">
-            <div class="stat-chart" id="stat-fat"></div>
-            <div class="stat-copy">
-              <strong>Gordura saturada</strong>
-              <span>Produtos com 20% ou mais do valor diário</span>
-            </div>
-          </div>
-
-          <div class="home-stat">
-            <div class="stat-chart" id="stat-drinks"></div>
-            <div class="stat-copy">
-              <strong>Bebidas sem calorias</strong>
-              <span>Bebidas com 0 kcal por porção</span>
-            </div>
-          </div>
-        </div>
-
-        <ul class="doors" id="doors">
-          <li class="door-wrap door-cup">
-            <a class="door" href="#/bebidas" data-go="bebidas">
-              <svg class="door-art" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg>
-              <span class="door-title">Bebidas</span>
-              <span class="door-sub">Calorias por porção</span>
-              <span class="door-fact" data-fact="drinks"></span>
-            </a>
-          </li>
-
-          <li class="door-wrap door-burger">
-            <a class="door" href="#/scatter" data-go="scatter">
-              <svg class="door-art" viewBox="0 0 160 160" aria-hidden="true"><use href="#ico-burger"/></svg>
-              <span class="door-title">Hambúrguer</span>
-              <span class="door-sub">Calorias vs proteína</span>
-              <span class="door-fact" data-fact="burgers"></span>
-            </a>
-          </li>
-
-          <li class="door-wrap door-fries">
-            <a class="door" href="#/comparar" data-go="comparar">
-              <svg class="door-art" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
-              <span class="door-title">Batatas e nuggets</span>
-              <span class="door-sub">Comparar produtos</span>
-              <span class="door-fact" data-fact="fries"></span>
-            </a>
-          </li>
-        </ul>
-      </section>
-
-      <!-- 2 · Bebidas: ramos de calorias por porção -->
-      <section id="view-bebidas" class="view" hidden>
-
-        <!-- Cabeçalho compacto -->
-        <header class="view-head drinks-head">
-          <svg class="head-ico" viewBox="0 0 160 170" aria-hidden="true"><use href="#ico-cup"/></svg>
-          <div>
-            <h2>Calorias por porção <span class="slash">/</span> bebidas <span id="drinks-count"></span></h2>
-            <p class="lede">Explora as calorias das bebidas por tamanho e categoria. Clica numa bebida para a adicionar à comparação.</p>
-          </div>
-        </header>
-
-        <!-- Controlos do gráfico de bebidas -->
-        <div class="controls panel drinks-controls">
-
-          <div class="ctl">
-            <span class="ctl-label">Tamanho</span>
-            <div class="seg" id="size-seg" role="group" aria-label="Tamanho da bebida">
-              <button type="button" data-size="Small" aria-pressed="true">Pequeno</button>
-              <button type="button" data-size="Medium" aria-pressed="false">Médio</button>
-              <button type="button" data-size="Large" aria-pressed="false">Grande</button>
-            </div>
-            <span id="size-note" class="note"></span>
-          </div>
-
-          <!-- Pesquisa de bebidas -->
-          <div class="ctl drinks-search">
-            <label class="ctl-label" for="drinks-search">Pesquisar</label>
-
-            <div class="drinks-search-box">
-              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
-                <path d="M15.5 15.5 L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              </svg>
-
-              <input
-                type="search"
-                id="drinks-search"
-                placeholder="Pesquisar bebida..."
-                autocomplete="off"
-                aria-label="Pesquisar bebida pelo nome"
-              >
-
-              <button
-                type="button"
-                id="drinks-clear"
-                class="search-clear"
-                aria-label="Limpar pesquisa"
-                title="Limpar pesquisa"
-              >×</button>
-            </div>
-          </div>
-
-          <div class="ctl drinks-types">
-            <span class="ctl-label">Tipo</span>
-            <div id="group-chips" class="chips"></div>
-          </div>
-
-        </div>
-
-        <!-- Gráfico de bebidas -->
-        <div class="panel chart-panel drinks-chart-panel">
-
-          <!-- Legenda da transparência -->
-          <div class="drinks-opacity-legend">
-            <span class="opacity-label">Calorias:</span>
-
-            <span>Menos</span>
-
-            <svg viewBox="0 0 120 16" width="120" height="16" aria-hidden="true">
-              <defs>
-                <linearGradient id="drinks-opacity-gradient">
-                  <stop offset="0%" stop-color="#1c1b19" stop-opacity=".25"/>
-                  <stop offset="100%" stop-color="#1c1b19" stop-opacity="1"/>
-                </linearGradient>
-              </defs>
-              <path d="M5 8 H115" fill="none" stroke="url(#drinks-opacity-gradient)" stroke-width="5" stroke-linecap="round"/>
+          <div class="drinks-search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M15.5 15.5 L21 21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             </svg>
 
-            <span>Mais</span>
+            <input
+                    type="search"
+                    id="drinks-search"
+                    placeholder="Pesquisar bebida..."
+                    autocomplete="off"
+                    aria-label="Pesquisar bebida pelo nome"
+            >
+
+            <button
+                    type="button"
+                    id="drinks-clear"
+                    class="search-clear"
+                    aria-label="Limpar pesquisa"
+                    title="Limpar pesquisa"
+            >×</button>
           </div>
-
-          <div id="drinks-chart"></div>
-
-          <p id="drinks-summary" class="note" aria-live="polite"></p>
         </div>
 
-        <div class="dock" data-tray="dock"></div>
-      </section>
-
-      <!-- 3 · Hambúrguer: calorias vs proteína -->
-      <section id="view-scatter" class="view" hidden>
-        <header class="view-head">
-          <svg class="head-ico" viewBox="0 0 160 160" aria-hidden="true"><use href="#ico-burger"/></svg>
-          <div>
-            <h2>Calorias vs proteína</h2>
-            <p class="lede">Cada círculo é um produto. Quanto mais acima da linha tracejada, mais proteína por caloria; o tamanho do círculo é o sódio. Usa o scroll para aproximar.</p>
-          </div>
-        </header>
-
-        <div id="scatter-host"></div>
-        <div class="dock" data-tray="dock"></div>
-      </section>
-
-      <!-- 4 · Batatas e nuggets: comparar produtos -->
-      <section id="view-comparar" class="view" hidden>
-        <header class="view-head">
-          <svg class="head-ico" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
-          <div>
-            <h2>Comparar produtos</h2>
-            <p class="lede">Clica num círculo para escolher o produto A e depois outro para o B. Por baixo aparecem as diferenças por porção.</p>
-          </div>
-        </header>
-
-        <div id="compare-scatter-host"></div>
-        <div class="panel" data-tray="full"></div>
-
-        <div class="panel chart-panel">
-          <h3>% do valor diário (por porção)</h3>
-          <div id="dv-legend" class="keys"></div>
-          <div id="dv-chart"></div>
-          <p class="note">Valores diários de referência para uma dieta de 2000 kcal. Até 5 % é pouco; 20 % ou mais é muito.</p>
+        <div class="ctl drinks-types">
+          <span class="ctl-label">Tipo</span>
+          <div id="group-chips" class="chips"></div>
         </div>
 
-        <div class="panel chart-panel">
-          <h3>Diferença de B face a A (por porção)</h3>
-          <div id="diff-chart"></div>
-          <div id="diff-legend" class="keys"></div>
+      </div>
+
+      <!-- Gráfico de bebidas -->
+      <div class="panel chart-panel drinks-chart-panel">
+
+        <!-- Legenda da transparência -->
+        <div class="drinks-opacity-legend">
+          <span class="opacity-label">Calorias:</span>
+
+          <span>Menos</span>
+
+          <svg viewBox="0 0 120 16" width="120" height="16" aria-hidden="true">
+            <defs>
+              <linearGradient id="drinks-opacity-gradient">
+                <stop offset="0%" stop-color="#1c1b19" stop-opacity=".25"/>
+                <stop offset="100%" stop-color="#1c1b19" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <path d="M5 8 H115" fill="none" stroke="url(#drinks-opacity-gradient)" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+
+          <span>Mais</span>
         </div>
 
-        <div class="panel" id="alts">
-          <h3>Alternativas mais leves que A</h3>
-          <ul id="alts-list" class="alts"></ul>
-          <p class="note">Mesma categoria, menos calorias e pelo menos 80 % da proteína de A. Clica para a pôr como B.</p>
+        <div id="drinks-chart"></div>
+
+        <p id="drinks-summary" class="note" aria-live="polite"></p>
+      </div>
+
+      <div class="dock" data-tray="dock"></div>
+    </section>
+
+    <!-- 3 · Hambúrguer: calorias vs proteína -->
+    <section id="view-scatter" class="view" hidden>
+      <header class="view-head">
+        <svg class="head-ico" viewBox="0 0 160 160" aria-hidden="true"><use href="#ico-burger"/></svg>
+        <div>
+          <h2>Calorias vs proteína</h2>
+          <p class="lede">Cada círculo é um produto. Quanto mais acima da linha tracejada, mais proteína por caloria; o tamanho do círculo é o sódio. Usa o scroll para aproximar.</p>
         </div>
-      </section>
+      </header>
 
-    </main>
-  </div>
+      <div id="scatter-host"></div>
+      <div class="dock" data-tray="dock"></div>
+    </section>
 
-  <footer class="site-foot">
-    <p>Dados: menu de fast food (<span data-n="products">260</span> produtos). Valores por porção; %VD para uma dieta de 2000 kcal.</p>
-  </footer>
+    <!-- 4 · Batatas e nuggets: comparar produtos -->
+    <section id="view-comparar" class="view" hidden>
+      <header class="view-head">
+        <svg class="head-ico" viewBox="0 0 180 170" aria-hidden="true"><use href="#ico-fries-nuggets"/></svg>
+        <div>
+          <h2>Comparar produtos</h2>
+          <p class="lede">Clica num círculo para escolher o produto A e depois outro para o B. Por baixo aparecem as diferenças por porção.</p>
+        </div>
+      </header>
 
-  <div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+      <div id="compare-scatter-host"></div>
+      <div class="panel" data-tray="full"></div>
 
-  <script src="https://d3js.org/d3.v7.min.js"></script>
-  <script src="data.js"></script>
-  <script src="app.js"></script>
+      <div class="panel chart-panel">
+        <h3>% do valor diário (por porção)</h3>
+        <div id="dv-legend" class="keys"></div>
+        <div id="dv-chart"></div>
+        <p class="note">Valores diários de referência para uma dieta de 2000 kcal. Até 5 % é pouco; 20 % ou mais é muito.</p>
+      </div>
+
+      <div class="panel chart-panel">
+        <h3 id="diff-title">Diferença entre os produtos (por porção)</h3>
+        <div id="diff-chart"></div>
+        <div id="diff-legend" class="keys"></div>
+      </div>
+
+      <div class="panel" id="alts">
+        <h3>Alternativas mais leves que A</h3>
+        <ul id="alts-list" class="alts"></ul>
+        <p class="note">Mesma categoria, menos calorias e pelo menos 80 % da proteína de A. Clica para a pôr como B.</p>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="site-foot">
+  <p>Dados: menu de fast food (<span data-n="products">260</span> produtos). Valores por porção; %VD para uma dieta de 2000 kcal.</p>
+</footer>
+
+<div id="tooltip" class="tooltip" role="tooltip" hidden></div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

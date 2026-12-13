@@ -123,9 +123,9 @@
     emit();
   }
   const hintFor = (r) =>
-    picked.A === r || picked.B === r ? 'Clique para remover da comparação'
-      : !picked.A ? 'Clique para escolher como A'
-      : !picked.B ? 'Clique para escolher como B' : 'Clique para substituir o B';
+      picked.A === r || picked.B === r ? 'Clique para remover da comparação'
+          : !picked.A ? 'Clique para escolher como A'
+              : !picked.B ? 'Clique para escolher como B' : 'Clique para substituir o B';
 
   /* =====================================================================
      4. Tooltip
@@ -164,25 +164,42 @@
     const slot = (key) => {
       const r = picked[key];
       const b = `<span class="badge badge-${key.toLowerCase()}">${key}</span>`;
-      if (r) return `<div class="slot filled">${b}<span class="slot-name">${esc(r.name)}</span><button type="button" class="x" data-clear="${key}" aria-label="Remover produto ${key}">×</button></div>`;
-      if (mode === 'dock') return '';
-      return `<div class="slot empty">${b}<span class="slot-name">${key === 'A' ? 'Clique num círculo para escolher o produto A' : 'Escolha o segundo produto'}</span></div>`;
+      if (mode === 'dock') {
+        return r ? `<div class="slot filled">${b}<span class="slot-name">${esc(r.name)}</span><button type="button" class="x" data-clear="${key}" aria-label="Remover produto ${key}">×</button></div>` : '';
+      }
+      // Vista de comparação: lista pendente com todos os produtos (agrupados por categoria)
+      const other = picked[key === 'A' ? 'B' : 'A'];
+      const opts = GROUPS.map((g) => {
+        const items = DATA.filter((x) => x.group === g.id).sort((p, q) => p.name.localeCompare(q.name));
+        if (!items.length) return '';
+        return `<optgroup label="${esc(g.id)}">${items.map((x) => `<option value="${esc(x.id)}"${x === r ? ' selected' : ''}${x === other ? ' disabled' : ''}>${esc(x.name)}</option>`).join('')}</optgroup>`;
+      }).join('');
+      return `<div class="slot ${r ? 'filled' : 'empty'}">${b}<select class="slot-select" data-pick="${key}" aria-label="Escolher produto ${key}"><option value=""${r ? '' : ' selected'}>Escolher produto ${key} (ou clica num círculo)</option>${opts}</select>${r ? `<button type="button" class="x" data-clear="${key}" aria-label="Remover produto ${key}">×</button>` : ''}</div>`;
     };
     const render = () => {
       const both = picked.A && picked.B;
       if (mode === 'dock') {
         el.hidden = !(picked.A || picked.B);
         el.innerHTML = `<div class="tray">${slot('A')}${slot('B')}${both
-          ? '<a class="btn" href="#/comparar" data-go="comparar">Comparar</a>'
-          : '<span class="hint">Escolha mais um produto para comparar.</span>'}</div>`;
+            ? '<a class="btn" href="#/comparar" data-go="comparar">Comparar</a>'
+            : '<span class="hint">Escolha mais um produto para comparar.</span>'}</div>`;
       } else {
         el.innerHTML = `<div class="tray">${slot('A')}${slot('B')}
           <div class="tray-actions">
             <button type="button" class="btn ghost small" data-swap ${both ? '' : 'disabled'}>Trocar A e B</button>
-            <button type="button" class="btn ghost small" data-example>Ver exemplo</button>
+            <button type="button" class="btn ghost small" data-example>Escolhe por mim</button>
           </div></div>`;
       }
     };
+    el.addEventListener('change', (e) => {
+      const s = e.target.closest('[data-pick]');
+      if (!s) return;
+      const key = s.dataset.pick;
+      picked[key] = DATA.find((x) => x.id === s.value) || null;
+      emit();
+      const again = el.querySelector(`[data-pick="${key}"]`); // o render recria o select: devolve o foco
+      if (again) again.focus();
+    });
     el.addEventListener('click', (e) => {
       const c = e.target.closest('[data-clear]');
       if (c) { picked[c.dataset.clear] = null; emit(); return; }
@@ -218,35 +235,35 @@
 
     // Filtros de tamanho e pesquisa
     const visible = DRINKS.filter((r) =>
-      (r.size === dState.size || r.size === null) &&
-      (!dState.search || norm(r.name).includes(norm(dState.search)))
+        (r.size === dState.size || r.size === null) &&
+        (!dState.search || norm(r.name).includes(norm(dState.search)))
     );
 
     const groups = DRINK_GROUPS.filter((g) => dState.groups.has(g.id))
-      .map((g) => ({
-        ...g,
-        leaves: visible.filter(g.test)
-          .sort((a, b) => a.cal - b.cal || a.name.localeCompare(b.name)),
-      }))
-      .filter((g) => g.leaves.length);
+        .map((g) => ({
+          ...g,
+          leaves: visible.filter(g.test)
+              .sort((a, b) => a.cal - b.cal || a.name.localeCompare(b.name)),
+        }))
+        .filter((g) => g.leaves.length);
 
     const total = d3.sum(groups, (g) => g.leaves.length);
     $('#drinks-count').textContent = `(${total})`;
 
     // Nota do tamanho (volumes reais do CSV)
     const ml = DRINKS
-      .filter((r) => r.size === dState.size && r.unit === 'ml')
-      .map((r) => r.amount);
+        .filter((r) => r.size === dState.size && r.unit === 'ml')
+        .map((r) => r.amount);
 
     $('#size-note').textContent = ml.length
-      ? `${SIZE_LABEL[dState.size]}: ${nf0.format(d3.min(ml))}–${nf0.format(d3.max(ml))} ml conforme a bebida`
-      : '';
+        ? `${SIZE_LABEL[dState.size]}: ${nf0.format(d3.min(ml))}–${nf0.format(d3.max(ml))} ml conforme a bebida`
+        : '';
 
     // Mensagem quando não existem resultados
     if (!total) {
       host.innerHTML = dState.search
-        ? '<p class="empty">Nenhuma bebida encontrada. Experimenta outro nome ou altera os filtros.</p>'
-        : '<p class="empty">Nenhuma bebida selecionada. Ativa pelo menos um tipo.</p>';
+          ? '<p class="empty">Nenhuma bebida encontrada. Experimenta outro nome ou altera os filtros.</p>'
+          : '<p class="empty">Nenhuma bebida selecionada. Ativa pelo menos um tipo.</p>';
 
       $('#drinks-summary').textContent = '';
       drinksSelUpdate = () => {};
@@ -273,14 +290,14 @@
     const xMax = Math.ceil(maxCal / 100) * 100;
 
     const x = d3.scaleLinear()
-      .domain([0, xMax])
-      .range([leftBlock, W - rightM]);
+        .domain([0, xMax])
+        .range([leftBlock, W - rightM]);
 
     // Transparência proporcional às calorias
     const opacityScale = d3.scaleLinear()
-      .domain([0, maxCal])
-      .range([0.25, 1])
-      .clamp(true);
+        .domain([0, maxCal])
+        .range([0.25, 1])
+        .clamp(true);
 
     // Posições verticais
     let cursor = top;
@@ -302,31 +319,31 @@
     const rootY = d3.mean(groups, (g) => g.y);
 
     const svg = d3.select(host)
-      .append('svg')
-      .attr('viewBox', `0 0 ${W} ${H}`)
-      .attr('width', '100%')
-      .attr('role', 'img')
-      .attr('aria-label', `Calorias por porção de ${total} bebidas, agrupadas por tipo. A opacidade aumenta com as calorias.`);
+        .append('svg')
+        .attr('viewBox', `0 0 ${W} ${H}`)
+        .attr('width', '100%')
+        .attr('role', 'img')
+        .attr('aria-label', `Calorias por porção de ${total} bebidas, agrupadas por tipo. A opacidade aumenta com as calorias.`);
 
     // Grelha e eixo
     const grid = svg.append('g')
-      .attr('class', 'axis')
-      .attr('transform', `translate(0,${axisY})`)
-      .call(
-        d3.axisBottom(x)
-          .ticks(Math.max(4, (W - leftBlock - rightM) / 90))
-          .tickSize(-(axisY - top + 8))
-          .tickPadding(10)
-      );
+        .attr('class', 'axis')
+        .attr('transform', `translate(0,${axisY})`)
+        .call(
+            d3.axisBottom(x)
+                .ticks(Math.max(4, (W - leftBlock - rightM) / 90))
+                .tickSize(-(axisY - top + 8))
+                .tickPadding(10)
+        );
 
     grid.select('.domain').remove();
 
     svg.append('text')
-      .attr('class', 'axis-title')
-      .attr('x', (x.range()[0] + x.range()[1]) / 2)
-      .attr('y', axisY + 44)
-      .attr('text-anchor', 'middle')
-      .text('Calorias por porção (kcal)');
+        .attr('class', 'axis-title')
+        .attr('x', (x.range()[0] + x.range()[1]) / 2)
+        .attr('y', axisY + 44)
+        .attr('text-anchor', 'middle')
+        .text('Calorias por porção (kcal)');
 
     const branches = [];
 
@@ -338,43 +355,43 @@
     // Raiz -> grupos
     groups.forEach((g) => {
       branches.push(
-        svg.append('path')
-          .attr('d', link(rootX, rootY, gx, g.y))
-          .attr('fill', 'none')
-          .attr('stroke', INK)
-          .attr('stroke-opacity', 0.55)
-          .attr('stroke-linecap', 'round')
-          .attr('stroke-width', Math.min(9, 2 + g.leaves.length / 4))
-          .node()
+          svg.append('path')
+              .attr('d', link(rootX, rootY, gx, g.y))
+              .attr('fill', 'none')
+              .attr('stroke', INK)
+              .attr('stroke-opacity', 0.55)
+              .attr('stroke-linecap', 'round')
+              .attr('stroke-width', Math.min(9, 2 + g.leaves.length / 4))
+              .node()
       );
     });
 
     // Círculo principal
     svg.append('circle')
-      .attr('cx', rootX)
-      .attr('cy', rootY)
-      .attr('r', 8)
-      .attr('fill', INK);
+        .attr('cx', rootX)
+        .attr('cy', rootY)
+        .attr('r', 8)
+        .attr('fill', INK);
 
     // Ramos de cada categoria
     groups.forEach((g) => {
 
       const leaves = svg.selectAll(null)
-        .data(g.leaves)
-        .enter()
-        .append('g')
-        .attr('class', 'leaf')
-        .on('pointermove', (ev, r) => showTip(tipHTML(r, 'serving', g.color), ev))
-        .on('pointerleave', hideTip)
-        .on('click', (ev, r) => pick(r));
+          .data(g.leaves)
+          .enter()
+          .append('g')
+          .attr('class', 'leaf')
+          .on('pointermove', (ev, r) => showTip(tipHTML(r, 'serving', g.color), ev))
+          .on('pointerleave', hideTip)
+          .on('click', (ev, r) => pick(r));
 
       // Área de interação
       leaves.append('rect')
-        .attr('class', 'hit')
-        .attr('x', leftBlock - 6)
-        .attr('y', (r) => r._y - rowH / 2)
-        .attr('width', W - leftBlock + 6)
-        .attr('height', rowH);
+          .attr('class', 'hit')
+          .attr('x', leftBlock - 6)
+          .attr('y', (r) => r._y - rowH / 2)
+          .attr('width', W - leftBlock + 6)
+          .attr('height', rowH);
 
       leaves.each(function (r) {
         const sel = d3.select(this);
@@ -382,52 +399,52 @@
 
         // Ramo com opacidade proporcional às calorias
         branches.push(
-          sel.append('path')
-            .attr('class', 'drink-branch')
-            .attr('d', link(gx, g.y, leftBlock, r._y) + `L${lx},${r._y}`)
-            .attr('fill', 'none')
-            .attr('stroke', g.color)
-            .attr('stroke-opacity', opacityScale(r.cal))
-            .attr('stroke-width', 2.4)
-            .attr('stroke-linecap', 'round')
-            .node()
+            sel.append('path')
+                .attr('class', 'drink-branch')
+                .attr('d', link(gx, g.y, leftBlock, r._y) + `L${lx},${r._y}`)
+                .attr('fill', 'none')
+                .attr('stroke', g.color)
+                .attr('stroke-opacity', opacityScale(r.cal))
+                .attr('stroke-width', 2.4)
+                .attr('stroke-linecap', 'round')
+                .node()
         );
 
         // Círculo da bebida
         sel.append('circle')
-          .attr('class', 'dot')
-          .attr('cx', lx)
-          .attr('cy', r._y)
-          .attr('r', 5.5)
-          .attr('fill', g.color)
-          .attr('fill-opacity', opacityScale(r.cal))
-          .attr('stroke', '#fff')
-          .attr('stroke-width', 1.5);
+            .attr('class', 'dot')
+            .attr('cx', lx)
+            .attr('cy', r._y)
+            .attr('r', 5.5)
+            .attr('fill', g.color)
+            .attr('fill-opacity', opacityScale(r.cal))
+            .attr('stroke', '#fff')
+            .attr('stroke-width', 1.5);
 
         sel.append('text')
-          .attr('class', 'badge-svg')
-          .attr('x', lx)
-          .attr('y', r._y);
+            .attr('class', 'badge-svg')
+            .attr('x', lx)
+            .attr('y', r._y);
 
         // Os nomes e valores mantêm-se totalmente legíveis
         const label = sel.append('text')
-          .attr('x', lx + 12)
-          .attr('y', r._y)
-          .attr('dominant-baseline', 'central');
+            .attr('x', lx + 12)
+            .attr('y', r._y)
+            .attr('dominant-baseline', 'central');
 
         label.append('tspan')
-          .text(trunc(r.family));
+            .text(trunc(r.family));
 
         label.append('tspan')
-          .attr('class', 'val')
-          .attr('dx', 6)
-          .text(r.cal);
+            .attr('class', 'val')
+            .attr('dx', 6)
+            .text(r.cal);
 
         if (r.size === null) {
           label.append('tspan')
-            .attr('class', 'sub')
-            .attr('dx', 5)
-            .text('· único');
+              .attr('class', 'sub')
+              .attr('dx', 5)
+              .text('· único');
         }
       });
     });
@@ -436,45 +453,45 @@
     // Substituem os títulos repetidos no topo de cada grupo
     groups.forEach((g) => {
       const groupNode = svg.append('g')
-        .attr('class', 'drink-group-node');
+          .attr('class', 'drink-group-node');
 
       groupNode.append('circle')
-        .attr('cx', gx)
-        .attr('cy', g.y)
-        .attr('r', 8)
-        .attr('fill', g.color)
-        .attr('stroke', INK)
-        .attr('stroke-width', 2);
+          .attr('cx', gx)
+          .attr('cy', g.y)
+          .attr('r', 8)
+          .attr('fill', g.color)
+          .attr('stroke', INK)
+          .attr('stroke-width', 2);
 
       groupNode.append('title')
-        .text(`${g.label}: ${g.leaves.length} bebidas`);
+          .text(`${g.label}: ${g.leaves.length} bebidas`);
 
       const lines = g.id === 'refri'
-        ? ['Refrigerantes,', 'leite e sumos']
-        : g.id === 'batidos'
-          ? ['Batidos e', 'smoothies']
-          : ['Café e chá'];
+          ? ['Refrigerantes,', 'leite e sumos']
+          : g.id === 'batidos'
+              ? ['Batidos e', 'smoothies']
+              : ['Café e chá'];
 
       const text = groupNode.append('text')
-        .attr('class', 'group-head')
-        .attr('x', gx - 12)
-        .attr('y', g.y - 20 - (lines.length - 1) * 15)
-        .attr('text-anchor', 'end')
-        .attr('fill', INK);
+          .attr('class', 'group-head')
+          .attr('x', gx - 12)
+          .attr('y', g.y - 20 - (lines.length - 1) * 15)
+          .attr('text-anchor', 'end')
+          .attr('fill', INK);
 
       lines.forEach((line, i) => {
         text.append('tspan')
-          .attr('x', gx - 12)
-          .attr('dy', i === 0 ? 0 : 15)
-          .text(line);
+            .attr('x', gx - 12)
+            .attr('dy', i === 0 ? 0 : 15)
+            .text(line);
       });
 
       text.append('tspan')
-        .attr('x', gx - 12)
-        .attr('dy', 15)
-        .attr('font-size', 11.5)
-        .attr('font-weight', 500)
-        .text(`${g.leaves.length} ${g.leaves.length === 1 ? 'bebida' : 'bebidas'}`);
+          .attr('x', gx - 12)
+          .attr('dy', 15)
+          .attr('font-size', 11.5)
+          .attr('font-weight', 500)
+          .text(`${g.leaves.length} ${g.leaves.length === 1 ? 'bebida' : 'bebidas'}`);
     });
 
     // Seleção A/B nas folhas
@@ -485,15 +502,15 @@
         const g = DRINK_GROUPS.find((d) => d.test(r));
 
         sel.select('.dot')
-          .attr('r', key ? 10 : 5.5)
-          .attr('fill', key === 'A' ? INK : key === 'B' ? '#fff' : g.color)
-          .attr('fill-opacity', key ? 1 : opacityScale(r.cal))
-          .attr('stroke', key ? INK : '#fff')
-          .attr('stroke-width', key ? 2.5 : 1.5);
+            .attr('r', key ? 10 : 5.5)
+            .attr('fill', key === 'A' ? INK : key === 'B' ? '#fff' : g.color)
+            .attr('fill-opacity', key ? 1 : opacityScale(r.cal))
+            .attr('stroke', key ? INK : '#fff')
+            .attr('stroke-width', key ? 2.5 : 1.5);
 
         sel.select('.badge-svg')
-          .text(key || '')
-          .attr('fill', key === 'A' ? '#fff' : INK);
+            .text(key || '')
+            .attr('fill', key === 'A' ? '#fff' : INK);
       });
     };
 
@@ -505,9 +522,9 @@
     const zero = shown.filter((r) => r.cal === 0).length;
 
     $('#drinks-summary').textContent =
-      `${total} ${total === 1 ? 'bebida apresentada' : 'bebidas apresentadas'} · ` +
-      `Máximo: ${mx.name} (${mx.cal} kcal) · ` +
-      `${zero} com 0 kcal.`;
+        `${total} ${total === 1 ? 'bebida apresentada' : 'bebidas apresentadas'} · ` +
+        `Máximo: ${mx.name} (${mx.cal} kcal) · ` +
+        `${zero} com 0 kcal.`;
 
     // Entrada: os ramos crescem a partir da raiz
     if (animate && !RM) {
@@ -515,24 +532,24 @@
         const len = p.getTotalLength();
 
         d3.select(p)
-          .attr('stroke-dasharray', len)
-          .attr('stroke-dashoffset', len)
-          .transition()
-          .delay(Math.min(i * 10, 600))
-          .duration(700)
-          .ease(d3.easeCubicOut)
-          .attr('stroke-dashoffset', 0)
-          .on('end', function () {
-            d3.select(this).attr('stroke-dasharray', null);
-          });
+            .attr('stroke-dasharray', len)
+            .attr('stroke-dashoffset', len)
+            .transition()
+            .delay(Math.min(i * 10, 600))
+            .duration(700)
+            .ease(d3.easeCubicOut)
+            .attr('stroke-dashoffset', 0)
+            .on('end', function () {
+              d3.select(this).attr('stroke-dasharray', null);
+            });
       });
 
       svg.selectAll('.leaf .dot, .leaf text')
-        .attr('opacity', 0)
-        .transition()
-        .delay((d, i) => 250 + Math.min(i * 8, 500))
-        .duration(350)
-        .attr('opacity', 1);
+          .attr('opacity', 0)
+          .transition()
+          .delay((d, i) => 250 + Math.min(i * 8, 500))
+          .duration(350)
+          .attr('opacity', 1);
     }
   }
 
@@ -547,7 +564,7 @@
       dState.size = b.dataset.size;
 
       $$('button', seg).forEach((x) =>
-        x.setAttribute('aria-pressed', String(x === b))
+          x.setAttribute('aria-pressed', String(x === b))
       );
 
       drawDrinks(true);
@@ -557,7 +574,7 @@
     const chips = $('#group-chips');
 
     chips.innerHTML = DRINK_GROUPS.map((g) =>
-      `<button type="button" class="chip" data-g="${g.id}" aria-pressed="true" style="--c:${g.color}"><i></i>${esc(g.label)}</button>`
+        `<button type="button" class="chip" data-g="${g.id}" aria-pressed="true" style="--c:${g.color}"><i></i>${esc(g.label)}</button>`
     ).join('');
 
     chips.addEventListener('click', (e) => {
@@ -569,8 +586,8 @@
       b.setAttribute('aria-pressed', String(on));
 
       on
-        ? dState.groups.add(b.dataset.g)
-        : dState.groups.delete(b.dataset.g);
+          ? dState.groups.add(b.dataset.g)
+          : dState.groups.delete(b.dataset.g);
 
       drawDrinks(true);
     });
@@ -626,24 +643,24 @@
     // Excluir bebidas apenas na vista de calorias vs proteína.
     // Na comparação de produtos continua a ser utilizado o dataset completo.
     const scatterData = opts.excludeDrinks
-      ? DATA.filter((r) => !isDrink(r))
-      : DATA;
+        ? DATA.filter((r) => !isDrink(r))
+        : DATA;
 
     // Categorias disponíveis nesta visualização.
     const scatterGroups = GROUPS
-      .filter((g) => scatterData.some((r) => r.group === g.id))
-      .map((g) => ({
-        ...g,
-        label: opts.excludeDrinks && g.id === 'Batidos e gelados'
-          ? 'Gelados'
-          : g.id,
-      }));
+        .filter((g) => scatterData.some((r) => r.group === g.id))
+        .map((g) => ({
+          ...g,
+          label: opts.excludeDrinks && g.id === 'Batidos e gelados'
+              ? 'Gelados'
+              : g.id,
+        }));
 
     // Manter a designação dos gelados coerente com a legenda.
     const scatterGroupLabel = (r) =>
-      opts.excludeDrinks && r.group === 'Batidos e gelados'
-        ? 'Gelados'
-        : r.group;
+        opts.excludeDrinks && r.group === 'Batidos e gelados'
+            ? 'Gelados'
+            : r.group;
 
     host.innerHTML = `
       <div class="sc-main">
@@ -693,16 +710,16 @@
     const m = (r, k) => metric(r, k, st.mode);
 
     const passBase = (r) =>
-      LIMITS.every((l) => (l.max ? m(r, l.k) <= st.limits[l.k] + 1e-9 : m(r, l.k) >= st.limits[l.k] - 1e-9)) &&
-      (!st.search || norm(r.name).includes(norm(st.search)));
+        LIMITS.every((l) => (l.max ? m(r, l.k) <= st.limits[l.k] + 1e-9 : m(r, l.k) >= st.limits[l.k] - 1e-9)) &&
+        (!st.search || norm(r.name).includes(norm(st.search)));
 
     const pass = (r) => st.cats.has(r.group) && passBase(r);
 
     /* --- controlos --- */
     function buildLimits() {
       const step = st.mode === 'serving'
-        ? { cal: 10, sodium: 10, sugars: 1, protein: 1 }
-        : { cal: 5, sodium: 10, sugars: 1, protein: 0.5 };
+          ? { cal: 10, sodium: 10, sugars: 1, protein: 1 }
+          : { cal: 5, sodium: 10, sugars: 1, protein: 0.5 };
 
       q('.limits').innerHTML = LIMITS.map((l) => {
         const mx = Math.ceil(d3.max(scatterData, (r) => m(r, l.k)) / step[l.k]) * step[l.k];
@@ -731,7 +748,7 @@
     const legend = q('.sc-legend');
 
     legend.innerHTML = scatterGroups.map((g) =>
-      `<li data-g="${g.id}"><label><input type="checkbox" checked><span class="sw" style="--c:${g.color}"></span><span>${esc(g.label)}</span><span class="cnt"></span></label></li>`
+        `<li data-g="${g.id}"><label><input type="checkbox" checked><span class="sw" style="--c:${g.color}"></span><span>${esc(g.label)}</span><span class="cnt"></span></label></li>`
     ).join('');
 
     qa('.sc-legend li').forEach((li) => {
@@ -811,7 +828,7 @@
       suggRows = scatterData.filter((r) => norm(r.name).includes(norm(st.search))).slice(0, 6);
 
       sugg.innerHTML = suggRows.map((r, i) =>
-        `<li><button type="button" data-i="${i}"><span class="dot" style="background:${GROUP_COLOR[r.group]}"></span>${esc(r.name)}</button></li>`
+          `<li><button type="button" data-i="${i}"><span class="dot" style="background:${GROUP_COLOR[r.group]}"></span>${esc(r.name)}</button></li>`
       ).join('');
 
       sugg.hidden = !suggRows.length;
@@ -837,40 +854,40 @@
     /* --- escalas e estrutura --- */
     function setupScales() {
       xB = d3.scaleLinear()
-        .domain([0, d3.max(scatterData, (r) => m(r, 'cal')) * 1.06])
-        .range([0, W]);
+          .domain([0, d3.max(scatterData, (r) => m(r, 'cal')) * 1.06])
+          .range([0, W]);
 
       yB = d3.scaleLinear()
-        .domain([0, d3.max(scatterData, (r) => m(r, 'protein')) * 1.1])
-        .range([H, 0]);
+          .domain([0, d3.max(scatterData, (r) => m(r, 'protein')) * 1.1])
+          .range([H, 0]);
 
       const maxNa = d3.max(scatterData, (r) => m(r, 'sodium'));
 
       rB = d3.scaleSqrt()
-        .domain([0, maxNa])
-        .range([3, 18]);
+          .domain([0, maxNa])
+          .range([3, 18]);
 
       // legenda de tamanho
       const vals = d3.ticks(0, maxNa, 3).filter((v) => v > 0).slice(-3);
 
       const lg = d3.select(q('.sc-size'))
-        .html('')
-        .append('svg')
-        .attr('width', 196)
-        .attr('height', 60);
+          .html('')
+          .append('svg')
+          .attr('width', 196)
+          .attr('height', 60);
 
       vals.forEach((v, i) => {
         const cx = 33 + i * 65;
 
         lg.append('circle')
-          .attr('cx', cx)
-          .attr('cy', 22)
-          .attr('r', rB(v));
+            .attr('cx', cx)
+            .attr('cy', 22)
+            .attr('r', rB(v));
 
         lg.append('text')
-          .attr('x', cx)
-          .attr('y', 54)
-          .text(`${nf0.format(v)} mg`);
+            .attr('x', cx)
+            .attr('y', 54)
+            .text(`${nf0.format(v)} mg`);
       });
     }
 
@@ -884,80 +901,80 @@
       d3.select(wrap).select('svg').remove();
 
       svg = d3.select(wrap)
-        .append('svg')
-        .attr('viewBox', `0 0 ${W + M.left + M.right} ${HT}`)
-        .attr('width', '100%')
-        .attr('role', 'img')
-        .attr('aria-label', opts.excludeDrinks
-          ? 'Dispersão: calorias e proteína dos produtos alimentares, excluindo bebidas. O tamanho do círculo representa o sódio.'
-          : 'Dispersão: calorias (horizontal) e proteína (vertical) de cada produto; o tamanho do círculo é o sódio.');
+          .append('svg')
+          .attr('viewBox', `0 0 ${W + M.left + M.right} ${HT}`)
+          .attr('width', '100%')
+          .attr('role', 'img')
+          .attr('aria-label', opts.excludeDrinks
+              ? 'Dispersão: calorias e proteína dos produtos alimentares, excluindo bebidas. O tamanho do círculo representa o sódio.'
+              : 'Dispersão: calorias (horizontal) e proteína (vertical) de cada produto; o tamanho do círculo é o sódio.');
 
       const root = svg.append('g')
-        .attr('transform', `translate(${M.left},${M.top})`);
+          .attr('transform', `translate(${M.left},${M.top})`);
 
       root.append('clipPath')
-        .attr('id', `clip-${uid}`)
-        .append('rect')
-        .attr('width', W)
-        .attr('height', H);
+          .attr('id', `clip-${uid}`)
+          .append('rect')
+          .attr('width', W)
+          .attr('height', H);
 
       gxA = root.append('g')
-        .attr('class', 'axis')
-        .attr('transform', `translate(0,${H})`);
+          .attr('class', 'axis')
+          .attr('transform', `translate(0,${H})`);
 
       gyA = root.append('g')
-        .attr('class', 'axis');
+          .attr('class', 'axis');
 
       plot = root.append('g');
 
       plot.append('rect')
-        .attr('width', W)
-        .attr('height', H)
-        .attr('fill', 'transparent');
+          .attr('width', W)
+          .attr('height', H)
+          .attr('fill', 'transparent');
 
       const clipped = plot.append('g')
-        .attr('clip-path', `url(#clip-${uid})`);
+          .attr('clip-path', `url(#clip-${uid})`);
 
       refPath = clipped.append('path')
-        .attr('class', 'ref-line');
+          .attr('class', 'ref-line');
 
       refLabel = clipped.append('text')
-        .attr('class', 'ref-label')
-        .attr('text-anchor', 'end');
+          .attr('class', 'ref-label')
+          .attr('text-anchor', 'end');
 
       ptsG = clipped.append('g');
       ovG = clipped.append('g');
 
       emptyMsg = clipped.append('text')
-        .attr('class', 'empty-msg')
-        .attr('x', W / 2)
-        .attr('y', H / 2)
-        .attr('display', 'none')
-        .text('Nenhum produto cumpre estes filtros. Usa “Repor filtros”.');
+          .attr('class', 'empty-msg')
+          .attr('x', W / 2)
+          .attr('y', H / 2)
+          .attr('display', 'none')
+          .text('Nenhum produto cumpre estes filtros. Usa “Repor filtros”.');
 
       xTitle = root.append('text')
-        .attr('class', 'axis-title')
-        .attr('x', W / 2)
-        .attr('y', H + 44)
-        .attr('text-anchor', 'middle');
+          .attr('class', 'axis-title')
+          .attr('x', W / 2)
+          .attr('y', H + 44)
+          .attr('text-anchor', 'middle');
 
       yTitle = root.append('text')
-        .attr('class', 'axis-title')
-        .attr('transform', `translate(-46,${H / 2}) rotate(-90)`)
-        .attr('text-anchor', 'middle');
+          .attr('class', 'axis-title')
+          .attr('transform', `translate(-46,${H / 2}) rotate(-90)`)
+          .attr('text-anchor', 'middle');
 
       zoomBeh = d3.zoom()
-        .scaleExtent([1, 20])
-        .extent([[0, 0], [W, H]])
-        .translateExtent([[0, 0], [W, H]])
-        .on('zoom', (e) => {
-          tf = e.transform;
-          draw();
-        });
+          .scaleExtent([1, 20])
+          .extent([[0, 0], [W, H]])
+          .translateExtent([[0, 0], [W, H]])
+          .on('zoom', (e) => {
+            tf = e.transform;
+            draw();
+          });
 
       plot.call(zoomBeh)
-        .on('dblclick.zoom', null)
-        .on('dblclick', () => resetZoom(true));
+          .on('dblclick.zoom', null)
+          .on('dblclick', () => resetZoom(true));
 
       tf = d3.zoomIdentity;
     }
@@ -967,8 +984,8 @@
 
       if (animated && !RM) {
         plot.transition()
-          .duration(400)
-          .call(zoomBeh.transform, d3.zoomIdentity);
+            .duration(400)
+            .call(zoomBeh.transform, d3.zoomIdentity);
       } else {
         plot.call(zoomBeh.transform, d3.zoomIdentity);
       }
@@ -982,15 +999,15 @@
       const py = yB(m(r, 'protein'));
 
       const t = d3.zoomIdentity
-        .translate(W / 2 - k * px, H / 2 - k * py)
-        .scale(k);
+          .translate(W / 2 - k * px, H / 2 - k * py)
+          .scale(k);
 
       if (RM) {
         plot.call(zoomBeh.transform, t);
       } else {
         plot.transition()
-          .duration(600)
-          .call(zoomBeh.transform, t);
+            .duration(600)
+            .call(zoomBeh.transform, t);
       }
     }
 
@@ -1002,22 +1019,22 @@
       const yz = tf.rescaleY(yB);
 
       gxA.call(
-        d3.axisBottom(xz)
-          .ticks(Math.max(4, W / 90))
-          .tickSize(-H)
-          .tickPadding(8)
+          d3.axisBottom(xz)
+              .ticks(Math.max(4, W / 90))
+              .tickSize(-H)
+              .tickPadding(8)
       ).select('.domain').remove();
 
       gyA.call(
-        d3.axisLeft(yz)
-          .ticks(Math.max(4, H / 60))
-          .tickSize(-W)
-          .tickPadding(8)
+          d3.axisLeft(yz)
+              .ticks(Math.max(4, H / 60))
+              .tickSize(-W)
+              .tickPadding(8)
       ).select('.domain').remove();
 
       const per = st.mode === 'serving'
-        ? 'por porção'
-        : opts.excludeDrinks ? 'por 100 g' : 'por 100 g/ml';
+          ? 'por porção'
+          : opts.excludeDrinks ? 'por 100 g' : 'por 100 g/ml';
 
       xTitle.text(`Calorias ${per} (kcal)`);
       yTitle.text(`Proteína ${per} (g)`);
@@ -1027,53 +1044,57 @@
       const [, y1] = yz.domain();
 
       refPath.attr(
-        'd',
-        `M${xz(x0)},${yz(0.1 * x0)}L${xz(x1)},${yz(0.1 * x1)}`
+          'd',
+          `M${xz(x0)},${yz(0.1 * x0)}L${xz(x1)},${yz(0.1 * x1)}`
       );
 
       const xl = Math.max(x0, Math.min(x1 * 0.97, (y1 * 0.92) / 0.1));
 
       refLabel
-        .attr('x', xz(xl) - 8)
-        .attr('y', yz(0.1 * xl) - 8)
-        .text('10 g de proteína por 100 kcal');
+          .attr('x', xz(xl) - 8)
+          .attr('y', yz(0.1 * xl) - 8)
+          .text('10 g de proteína por 100 kcal');
 
       // Apenas os produtos disponíveis nesta visualização.
+      // Na vista de comparação (opts.onlyPicked): com A e B escolhidos, só esses dois ficam no gráfico;
+      // ao remover um deles, todos os produtos voltam a aparecer.
+      const hideOthers = opts.onlyPicked && picked.A && picked.B;
+
       const data = scatterData
-        .filter(pass)
-        .sort((a, b) => m(b, 'sodium') - m(a, 'sodium'));
+          .filter((r) => (hideOthers ? r === picked.A || r === picked.B : pass(r)))
+          .sort((a, b) => m(b, 'sodium') - m(a, 'sodium'));
 
       emptyMsg.attr('display', data.length ? 'none' : null);
 
       const pts = ptsG.selectAll('circle')
-        .data(data, (d) => d.id)
-        .join(
-          (enter) => enter.append('circle')
-            .attr('class', 'pt')
-            .attr('r', 0)
-            .on('pointermove', (ev, d) => showTip(
-              tipHTML(d, st.mode, GROUP_COLOR[d.group], scatterGroupLabel(d)),
-              ev
-            ))
-            .on('pointerleave', hideTip)
-            .on('click', (ev, d) => pick(d)),
-          (update) => update,
-          (exit) => exit.remove(),
-        )
-        .order()
-        .attr('cx', (d) => xz(m(d, 'cal')))
-        .attr('cy', (d) => yz(m(d, 'protein')))
-        .attr('fill', (d) => GROUP_COLOR[d.group])
-        .attr('opacity', (d) => (st.hoverCat && st.hoverCat !== d.group ? 0.1 : 0.85));
+          .data(data, (d) => d.id)
+          .join(
+              (enter) => enter.append('circle')
+                  .attr('class', 'pt')
+                  .attr('r', 0)
+                  .on('pointermove', (ev, d) => showTip(
+                      tipHTML(d, st.mode, GROUP_COLOR[d.group], scatterGroupLabel(d)),
+                      ev
+                  ))
+                  .on('pointerleave', hideTip)
+                  .on('click', (ev, d) => pick(d)),
+              (update) => update,
+              (exit) => exit.remove(),
+          )
+          .order()
+          .attr('cx', (d) => xz(m(d, 'cal')))
+          .attr('cy', (d) => yz(m(d, 'protein')))
+          .attr('fill', (d) => GROUP_COLOR[d.group])
+          .attr('opacity', (d) => (st.hoverCat && st.hoverCat !== d.group ? 0.1 : 0.85));
 
       if (intro) {
         intro = false;
 
         pts.transition()
-          .delay((d, i) => (RM ? 0 : i * 2))
-          .duration(dur(650))
-          .ease(d3.easeBackOut.overshoot(1.6))
-          .attr('r', (d) => rB(m(d, 'sodium')));
+            .delay((d, i) => (RM ? 0 : i * 2))
+            .duration(dur(650))
+            .ease(d3.easeBackOut.overshoot(1.6))
+            .attr('r', (d) => rB(m(d, 'sodium')));
       } else {
         pts.filter(function () {
           return !d3.active(this);
@@ -1082,37 +1103,38 @@
 
       // anéis A / B
       const ovData = ['A', 'B']
-        .map((k) => [k, picked[k]])
-        .filter(([, r]) => r && data.includes(r));
+          .map((k) => [k, picked[k]])
+          .filter(([, r]) => r && data.includes(r));
 
       ovG.selectAll('g.mark')
-        .data(ovData, (d) => d[0])
-        .join(
-          (enter) => {
-            const g = enter.append('g')
-              .attr('class', 'mark')
-              .attr('pointer-events', 'none');
+          .data(ovData, (d) => d[0])
+          .join(
+              (enter) => {
+                const g = enter.append('g')
+                    .attr('class', 'mark')
+                    .attr('pointer-events', 'none');
 
-            g.append('circle');
-            g.append('text');
+                g.append('circle');
+                g.append('text');
 
-            return g;
-          },
-        )
-        .attr('transform', (d) => `translate(${xz(m(d[1], 'cal'))},${yz(m(d[1], 'protein'))})`)
-        .each(function (d) {
-          const rr = rB(m(d[1], 'sodium')) + 5;
-          const g = d3.select(this);
+                return g;
+              },
+          )
+          .attr('transform', (d) => `translate(${xz(m(d[1], 'cal'))},${yz(m(d[1], 'protein'))})`)
+          .each(function (d) {
+            const rr = rB(m(d[1], 'sodium')) + 5;
+            const g = d3.select(this);
 
-          g.select('circle')
-            .attr('r', rr)
-            .attr('class', `ring ring-${d[0]}`);
+            g.select('circle')
+                .attr('r', rr)
+                .attr('class', `ring ring-${d[0]}`);
 
-          g.select('text')
-            .attr('class', 'ring-label')
-            .attr('y', -rr - 5)
-            .text(d[0]);
-        });
+            g.select('text')
+                .attr('class', 'ring-label')
+                .attr('y', -rr - 5)
+                .style('text-anchor', xz(m(d[1], 'cal')) < 110 ? 'start' : xz(m(d[1], 'cal')) > W - 110 ? 'end' : 'middle')
+                .text(d[1].name);
+          });
 
       // Contagens e legenda baseadas nos produtos desta visualização.
       const base = scatterData.filter(passBase);
@@ -1121,11 +1143,11 @@
         const id = li.dataset.g;
 
         li.querySelector('.cnt').textContent =
-          base.filter((r) => r.group === id).length;
+            base.filter((r) => r.group === id).length;
       });
 
       q('.count').textContent =
-        `A mostrar ${data.length} de ${scatterData.length} produtos`;
+          `A mostrar ${data.length} de ${scatterData.length} produtos`;
     }
 
     function render() {
@@ -1166,7 +1188,7 @@
     const W = Math.max(host.clientWidth, 420);
     host.textContent = '';
     const keys = ['A', 'B'].filter((k) => picked[k]);
-    $('#dv-legend').innerHTML = keys.map((k) => `<span class="key"><i class="sw-box sw-${k.toLowerCase()}"></i>${k} · ${esc(picked[k].name)}</span>`).join('');
+    $('#dv-legend').innerHTML = keys.map((k) => `<span class="key"><i class="sw-box sw-${k.toLowerCase()}"></i>${esc(picked[k].name)}</span>`).join('');
     if (!keys.length) { host.innerHTML = '<p class="empty">Escolhe um produto no gráfico acima para ver a % do valor diário.</p>'; return; }
 
     const mg = { top: 34, right: 56, bottom: 14, left: W < 560 ? 110 : 160 };
@@ -1177,7 +1199,7 @@
     const x = d3.scaleLinear().domain([0, xMax]).range([0, W - mg.left - mg.right]);
 
     const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img')
-      .attr('aria-label', 'Percentagem do valor diário por nutriente, por porção, para os produtos escolhidos.');
+        .attr('aria-label', 'Percentagem do valor diário por nutriente, por porção, para os produtos escolhidos.');
     const g = svg.append('g').attr('transform', `translate(${mg.left},0)`);
 
     [5, 20].forEach((p) => {
@@ -1193,7 +1215,7 @@
         const v = picked[k].dv[f];
         const by = y0 + 8 + j * 20;
         const bar = g.append('rect').attr('x', 0).attr('y', by).attr('height', 16).attr('rx', 3).attr('width', 0)
-          .attr('fill', k === 'A' ? INK : '#fff').attr('stroke', INK).attr('stroke-width', 2);
+            .attr('fill', k === 'A' ? INK : '#fff').attr('stroke', INK).attr('stroke-width', 2);
         bar.transition().duration(dur(600)).delay(i * 50).ease(d3.easeCubicOut).attr('width', Math.max(x(v), v ? 3 : 0));
         g.append('text').attr('x', x(v) + 8).attr('y', by + 8).attr('dominant-baseline', 'central').attr('font-size', 12.5).attr('font-weight', 700).text(`${v} %`);
       });
@@ -1207,32 +1229,38 @@
     host.textContent = '';
     const leg = $('#diff-legend');
     const A = picked.A, B = picked.B;
+    $('#diff-title').textContent = A && B ? `Diferença de ${A.name} para ${B.name} (por porção)` : 'Diferença entre os produtos (por porção)';
     if (!(A && B)) {
       leg.innerHTML = '';
-      host.innerHTML = '<p class="empty">Escolhe os produtos A e B para ver a diferença de B face a A.</p>';
+      host.innerHTML = '<p class="empty">Escolhe dois produtos para ver a diferença entre eles.</p>';
       return;
     }
-    leg.innerHTML = '<span class="key"><i class="sw-box"></i>melhor (menos kcal, gordura, sódio e açúcares; mais proteína)</span><span class="key"><i class="sw-box sw-worse"></i>pior</span><span class="key">Barras limitadas a ±100 %; o triângulo marca uma diferença maior.</span>';
+    leg.innerHTML = '<span class="key"><i class="sw-box"></i>mais ligeiro (menos kcal, gordura, sódio e açúcares; mais proteína)</span><span class="key"><i class="sw-box sw-worse"></i>mais energético</span><span class="key">Barras limitadas a ±100 %; o triângulo marca uma diferença maior.</span>';
 
     const rows = DIFF_ROWS.map((r) => {
       const a = A[r.k], b = B[r.k], d = b - a;
       return { ...r, a, b, d, pct: a === 0 ? null : (d / a) * 100, better: d === 0 ? null : (r.up ? d > 0 : d < 0) };
     });
-    const mg = { top: 44, right: W < 640 ? 150 : 210, bottom: 12, left: W < 560 ? 100 : 160 };
+    const mg = { top: 62, right: W < 640 ? 150 : 210, bottom: 12, left: W < 560 ? 100 : 160 };
     const rowH = 50;
     const H = mg.top + rows.length * rowH + mg.bottom;
     const pw = W - mg.left - mg.right, half = pw / 2;
 
     const svg = d3.select(host).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('role', 'img')
-      .attr('aria-label', 'Diferença de B face a A em calorias, proteína, gordura saturada, sódio e açúcares.');
+        .attr('aria-label', `Diferença de ${B.name} face a ${A.name} em calorias, proteína, gordura saturada, sódio e açúcares.`);
     const pid = `hatch-${Math.random().toString(36).slice(2, 7)}`;
     const pat = svg.append('defs').append('pattern').attr('id', pid).attr('patternUnits', 'userSpaceOnUse').attr('width', 7).attr('height', 7).attr('patternTransform', 'rotate(45)');
     pat.append('rect').attr('width', 7).attr('height', 7).attr('fill', '#fff');
     pat.append('line').attr('x1', 0).attr('y1', 0).attr('x2', 0).attr('y2', 7).attr('stroke', INK).attr('stroke-width', 2.4);
 
     const g = svg.append('g').attr('transform', `translate(${mg.left},0)`);
-    g.append('text').attr('x', half - 8).attr('y', mg.top - 20).attr('text-anchor', 'end').attr('font-size', 12.5).attr('fill', '#5f5c55').text('← B tem menos que A');
-    g.append('text').attr('x', half + 8).attr('y', mg.top - 20).attr('font-size', 12.5).attr('fill', '#5f5c55').text('B tem mais que A →');
+    const head = (x, anchor, l1, l2) => {
+      const t = g.append('text').attr('x', x).attr('text-anchor', anchor).attr('font-size', 12.5).attr('fill', '#5f5c55');
+      t.append('tspan').attr('x', x).attr('y', mg.top - 38).attr('font-weight', 700).attr('fill', INK).text(l1);
+      t.append('tspan').attr('x', x).attr('y', mg.top - 21).text(l2);
+    };
+    head(half - 8, 'end', `← ${B.name}`, `tem menos que ${A.name}`);
+    head(half + 8, 'start', `${B.name} →`, `tem mais que ${A.name}`);
 
     rows.forEach((r, i) => {
       const y0 = mg.top + i * rowH;
@@ -1245,21 +1273,21 @@
         const len = r.pct === null ? half : Math.min(Math.abs(r.pct), 100) / 100 * half;
         const over = r.pct === null || Math.abs(r.pct) > 100;
         const rect = g.append('rect').attr('y', cy - 12).attr('height', 24).attr('rx', 3).attr('stroke', INK).attr('stroke-width', 2)
-          .attr('fill', r.better === false ? `url(#${pid})` : '#fff')
-          .attr('x', half).attr('width', 0);
+            .attr('fill', r.better === false ? `url(#${pid})` : '#fff')
+            .attr('x', half).attr('width', 0);
         rect.transition().duration(dur(650)).delay(i * 60).ease(d3.easeCubicOut)
-          .attr('x', dir > 0 ? half : half - len).attr('width', len);
+            .attr('x', dir > 0 ? half : half - len).attr('width', len);
         if (over) {
           const ex = half + dir * half;
           g.append('path').attr('d', `M${ex},${cy - 12}L${ex + dir * 9},${cy}L${ex},${cy + 12}Z`).attr('fill', INK).attr('opacity', 0)
-            .transition().delay(dur(650) + i * 60).duration(dur(200)).attr('opacity', 1);
+              .transition().delay(dur(650) + i * 60).duration(dur(200)).attr('opacity', 1);
         }
       }
       const lx = pw + 22;
       const l1 = g.append('text').attr('x', lx).attr('y', cy - 3).attr('font-size', 14).attr('font-weight', 800);
       l1.text(r.d === 0 ? `0${r.unit}` : `${signed(r.d)}${r.unit}`);
-      const verdict = r.better === null ? 'igual' : r.better ? 'melhor' : 'pior';
-      const pctTxt = r.d === 0 ? '' : r.pct === null ? 'A tem 0 · ' : `${signed(Math.round(r.pct))} % · `;
+      const verdict = r.better === null ? 'igual' : r.better ? 'mais ligeiro' : 'mais energético';
+      const pctTxt = r.d === 0 ? '' : r.pct === null ? 'partindo de 0 · ' : `${signed(Math.round(r.pct))} % · `;
       g.append('text').attr('x', lx).attr('y', cy + 14).attr('font-size', 12.5).attr('fill', '#5f5c55').text(`${pctTxt}${verdict}`);
     });
     g.append('line').attr('x1', half).attr('x2', half).attr('y1', mg.top - 8).attr('y2', H - mg.bottom).attr('stroke', INK).attr('stroke-width', 1.8);
@@ -1270,7 +1298,7 @@
     const A = picked.A;
     if (!A) { list.innerHTML = '<li class="empty">Escolhe o produto A para ver alternativas mais leves.</li>'; return; }
     const alts = DATA.filter((r) => r.group === A.group && r !== A && r.cal < A.cal && r.protein >= 0.8 * A.protein)
-      .sort((a, b) => a.cal - b.cal).slice(0, 5);
+        .sort((a, b) => a.cal - b.cal).slice(0, 5);
     if (!alts.length) { list.innerHTML = `<li class="empty">Não há alternativas mais leves que ${esc(A.name)} com proteína semelhante nesta categoria.</li>`; return; }
     list.innerHTML = alts.map((r, i) => `<li><button type="button" data-i="${i}"><span>${esc(r.name)}${r === picked.B ? ' · B atual' : ''}</span><span class="alt-d">${signed(r.cal - A.cal)} kcal</span><span class="alt-meta">${r.cal} kcal · ${nf.format(r.protein)} g de proteína · ${nf0.format(r.sodium)} mg de sódio</span></button></li>`).join('');
     list._alts = alts;
@@ -1384,7 +1412,7 @@
 
     const burgers = DATA.filter((r) => r.cat === 'Beef & Pork');
 
-    $('[data-fact="burgers"]').textContent = `${burgers.length} de carne · ${range(burgers)}`;
+    $('[data-fact="burgers"]').textContent = `${burgers.length} sanduíches de vaca e porco · ${range(burgers)}`;
 
     const fries = DATA.filter((r) => /French Fries/.test(r.name));
 
@@ -1398,53 +1426,106 @@
   // Indicadores nutricionais introdutórios da página inicial
   function drawHomeStats() {
     const stats = [
-      { id: 'stat-sodium', rows: DATA, test: (r) => r.dv.sodium >= 20, label: 'Produtos com 20% ou mais do valor diário de sódio' },
-      { id: 'stat-fat', rows: DATA, test: (r) => r.dv.sat >= 20, label: 'Produtos com 20% ou mais do valor diário de gordura saturada' },
-      { id: 'stat-drinks', rows: DRINKS, test: (r) => r.cal === 0, label: 'Bebidas com 0 kcal por porção' },
+      { id: 'stat-sodium', rows: DATA, test: (r) => r.dv.sodium >= 20, label: 'Produtos com 20% ou mais do valor diário de sódio',
+        text: (c, n) => `${c} de ${n} produtos têm 20% ou mais do valor diário de sódio por porção` },
+      { id: 'stat-fat', rows: DATA, test: (r) => r.dv.sat >= 20, label: 'Produtos com 20% ou mais do valor diário de gordura saturada',
+        text: (c, n) => `${c} de ${n} produtos têm 20% ou mais do valor diário de gordura saturada por porção` },
+      { id: 'stat-drinks', rows: DRINKS, test: (r) => r.cal === 0, label: 'Bebidas com 0 kcal por porção',
+        text: (c, n) => `${c} de ${n} bebidas (contando cada tamanho) têm 0 kcal por porção` },
     ];
 
+    // Anel mais grosso e com trilho visível sobre o cartão claro
     const arc = d3.arc()
-      .innerRadius(36)
-      .outerRadius(45)
-      .startAngle(0);
+        .innerRadius(32)
+        .outerRadius(46)
+        .startAngle(0)
+        .cornerRadius(4);
 
-    stats.forEach(({ id, rows, test, label }) => {
+    stats.forEach(({ id, rows, test, label, text }) => {
       const host = $('#' + id);
 
       if (!host) return;
 
       const count = rows.filter(test).length;
 
+      const textEl = $('#' + id + '-text');
+      if (textEl) textEl.textContent = text(count, rows.length);
+
       const ratio = rows.length ? count / rows.length : 0;
 
       const value = rows.length ? `${nf.format(ratio * 100)}%` : '—';
 
       const svg = d3.select(host)
-        .html('')
-        .append('svg')
-        .attr('viewBox', '0 0 100 100')
-        .attr('role', 'img')
-        .attr('aria-label', `${label}: ${value} (${count} de ${rows.length})`);
+          .html('')
+          .append('svg')
+          .attr('viewBox', '0 0 100 100')
+          .attr('role', 'img')
+          .attr('aria-label', `${label}: ${value} (${count} de ${rows.length})`);
 
       svg.append('title')
-        .text(`${count} de ${rows.length} · ${value}`);
+          .text(`${count} de ${rows.length} · ${value}`);
 
       const g = svg.append('g')
-        .attr('transform', 'translate(50,50)');
+          .attr('transform', 'translate(50,50)');
 
       g.append('path')
-        .attr('d', arc({ endAngle: 2 * Math.PI }))
-        .attr('fill', INK)
-        .attr('opacity', 0.15);
+          .attr('d', arc({ endAngle: 2 * Math.PI }))
+          .attr('fill', '#fff')
+          .attr('opacity', 0.5);
 
-      g.append('path')
-        .attr('d', arc({ endAngle: ratio * 2 * Math.PI }))
-        .attr('fill', INK);
+      if (ratio > 0) {
+        g.append('path')
+            .attr('d', arc({ endAngle: ratio * 2 * Math.PI }))
+            .attr('fill', INK);
+      }
 
       g.append('text')
-        .attr('class', 'stat-value')
-        .text(value);
+          .attr('class', 'stat-value')
+          .text(value);
     });
+  }
+
+  // Mascote: mostra factos calculados a partir do próprio CSV (nenhum valor inventado)
+  function initMascot() {
+    const btn = $('#mascot-btn');
+    const bubble = $('#mascot-bubble');
+    const text = $('#mascot-text');
+    const closeBtn = $('#mascot-close');
+    if (!btn || !bubble || !text) return;
+
+    const foods = DATA.filter((r) => !isDrink(r));
+    const maxNa = d3.greatest(DATA, (r) => r.sodium);
+    const meat = DATA.filter((r) => r.cat === 'Beef & Pork');
+    const maxProtMeat = d3.greatest(meat, (r) => r.protein);
+    const minFood = d3.least(foods.filter((r) => r.cal > 0), (r) => r.cal);
+    const zero = DRINKS.filter((r) => r.cal === 0).length;
+    const kids = DATA.find((r) => r.name === 'Kids French Fries');
+    const large = DATA.find((r) => r.name === 'Large French Fries');
+    const maxDrink = d3.greatest(DRINKS, (r) => r.cal);
+
+    const facts = [
+      maxNa && `O ${maxNa.name} tem ${nf0.format(maxNa.sodium)} mg de sódio por porção, o valor mais alto do menu.`,
+      maxProtMeat && `Entre os sanduíches de vaca e porco, o ${maxProtMeat.name} tem mais proteína: ${nf0.format(maxProtMeat.protein)} g.`,
+      minFood && `O produto não-bebida com menos kcal é ${minFood.name}: ${nf0.format(minFood.cal)} kcal.`,
+      zero && `${zero} bebidas do menu têm 0 kcal por porção.`,
+      kids && large && `As batatas vão de ${nf0.format(kids.cal)} kcal (kids) a ${nf0.format(large.cal)} kcal (grandes).`,
+      maxDrink && `A bebida com mais kcal é ${maxDrink.name}: ${nf0.format(maxDrink.cal)} kcal.`,
+    ].filter(Boolean);
+
+    let i = -1;
+    btn.addEventListener('click', () => {
+      i = (i + 1) % facts.length;
+      text.textContent = facts[i];
+      bubble.hidden = false; // se estava fechado, volta a abrir com o novo facto
+    });
+
+    // Botão X: fecha o balão para não tapar o conteúdo
+    if (closeBtn) {
+      closeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        bubble.hidden = true;
+      });
+    }
   }
 
   async function init() {
@@ -1467,6 +1548,8 @@
 
     drawHomeStats();
 
+    initMascot();
+
     initDrinks();
 
     // Calorias vs proteína: excluir as bebidas.
@@ -1480,6 +1563,7 @@
       compact: true,
       filtersOpen: false,
       excludeDrinks: false,
+      onlyPicked: true, // só na comparação: esconde os outros quando A e B estão escolhidos
     });
 
     $$('[data-tray]').forEach((el) => mountTray(el, el.dataset.tray));
